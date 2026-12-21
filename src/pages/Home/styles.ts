@@ -34,15 +34,16 @@ export const AvatarHalo = styled.div`
   box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.65);
 
   img {
-    width: 148px;
-    height: 148px;
+    width: 196px;
+    height: 196px;
     border-radius: 999px;
     object-fit: cover;
+    object-position: center 20%;
     display: block;
 
     @media (min-width: 768px) {
-      width: 172px;
-      height: 172px;
+      width: 236px;
+      height: 236px;
     }
   }
 `;
