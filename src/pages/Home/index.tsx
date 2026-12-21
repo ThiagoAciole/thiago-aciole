@@ -205,6 +205,73 @@ export function HomePage() {
           </TechStrip>
         </SectionBlock>
 
+        {/* EXPERIÊNCIA NO IFOOD */}
+        <SectionBlock id="experiencia">
+          <SectionHeader>
+            <SectionTitle>Experiência</SectionTitle>
+            <SectionLead>
+              Trajetória de quase 5 anos no iFood, de Product Design até
+              Engenharia Frontend (i10).
+            </SectionLead>
+          </SectionHeader>
+
+          <ExperienceCard>
+            <ExperienceHeader>
+              <CompanyLogo src={IFOOD_META.icon} alt={IFOOD_META.company} loading="lazy" />
+              <CompanyMeta>
+                <h3>{IFOOD_META.company}</h3>
+                <span>
+                  {IFOOD_META.period} · {IFOOD_META.location}
+                </span>
+              </CompanyMeta>
+            </ExperienceHeader>
+
+            <TimelineTrack>
+              {EXPERIENCES.map((exp, idx) => (
+                <TimelineRoleItem key={exp.title}>
+                  <TimelineDot $current={idx === 0} aria-hidden="true" />
+                  <TimelineHeader>
+                    <TimelineRole>{exp.title}</TimelineRole>
+                    <TimelineDate>{exp.period}</TimelineDate>
+                  </TimelineHeader>
+                  <TimelineSummary>{exp.summary}</TimelineSummary>
+
+                  {exp.highlights.length > 0 && (
+                    <TimelineHighlights>
+                      {exp.highlights.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </TimelineHighlights>
+                  )}
+
+                  {exp.tags && exp.tags.length > 0 && (
+                    <TagRow>
+                      {exp.tags.map((tag) => (
+                        <StackTag key={tag}>{tag}</StackTag>
+                      ))}
+                    </TagRow>
+                  )}
+                </TimelineRoleItem>
+              ))}
+            </TimelineTrack>
+          </ExperienceCard>
+
+          <EducationBar style={{ maxWidth: 880 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <RiGraduationCapLine size={20} style={{ color: "var(--ink-muted)" }} />
+              <div>
+                <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "var(--ink)" }}>
+                  {EDUCATION.course}
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "var(--ink-muted)" }}>
+                  {EDUCATION.institution}
+                </div>
+              </div>
+            </div>
+            <StackTag>{EDUCATION.status}</StackTag>
+          </EducationBar>
+        </SectionBlock>
+
         {/* PROJETOS */}
         <SectionBlock id="projetos">
           <SectionHeader>
@@ -281,73 +348,6 @@ export function HomePage() {
               </ProjectCardArticle>
             ))}
           </ProjectsGrid>
-        </SectionBlock>
-
-        {/* EXPERIÊNCIA NO IFOOD */}
-        <SectionBlock id="experiencia">
-          <SectionHeader>
-            <SectionTitle>Experiência</SectionTitle>
-            <SectionLead>
-              Trajetória de quase 5 anos no iFood, de Product Design até
-              Engenharia Frontend (i10).
-            </SectionLead>
-          </SectionHeader>
-
-          <ExperienceCard>
-            <ExperienceHeader>
-              <CompanyLogo src={IFOOD_META.icon} alt={IFOOD_META.company} loading="lazy" />
-              <CompanyMeta>
-                <h3>{IFOOD_META.company}</h3>
-                <span>
-                  {IFOOD_META.period} · {IFOOD_META.location}
-                </span>
-              </CompanyMeta>
-            </ExperienceHeader>
-
-            <TimelineTrack>
-              {EXPERIENCES.map((exp, idx) => (
-                <TimelineRoleItem key={exp.title}>
-                  <TimelineDot $current={idx === 0} aria-hidden="true" />
-                  <TimelineHeader>
-                    <TimelineRole>{exp.title}</TimelineRole>
-                    <TimelineDate>{exp.period}</TimelineDate>
-                  </TimelineHeader>
-                  <TimelineSummary>{exp.summary}</TimelineSummary>
-
-                  {exp.highlights.length > 0 && (
-                    <TimelineHighlights>
-                      {exp.highlights.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </TimelineHighlights>
-                  )}
-
-                  {exp.tags && exp.tags.length > 0 && (
-                    <TagRow>
-                      {exp.tags.map((tag) => (
-                        <StackTag key={tag}>{tag}</StackTag>
-                      ))}
-                    </TagRow>
-                  )}
-                </TimelineRoleItem>
-              ))}
-            </TimelineTrack>
-          </ExperienceCard>
-
-          <EducationBar style={{ maxWidth: 880 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <RiGraduationCapLine size={20} style={{ color: "var(--ink-muted)" }} />
-              <div>
-                <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "var(--ink)" }}>
-                  {EDUCATION.course}
-                </div>
-                <div style={{ fontSize: "0.82rem", color: "var(--ink-muted)" }}>
-                  {EDUCATION.institution}
-                </div>
-              </div>
-            </div>
-            <StackTag>{EDUCATION.status}</StackTag>
-          </EducationBar>
         </SectionBlock>
 
         {/* STACK */}

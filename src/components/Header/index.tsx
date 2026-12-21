@@ -54,8 +54,8 @@ export function Header() {
         {!isDetail && (
           <CenterNav aria-label="Navegação principal">
             <NavAnchor href="#inicio">Início</NavAnchor>
-            <NavAnchor href="#projetos">Projetos</NavAnchor>
             <NavAnchor href="#experiencia">Experiência</NavAnchor>
+            <NavAnchor href="#projetos">Projetos</NavAnchor>
             <NavAnchor href="#stack">Stack</NavAnchor>
             <NavAnchor href="#contato">Contato</NavAnchor>
           </CenterNav>
