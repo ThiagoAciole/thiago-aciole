@@ -66,7 +66,6 @@ import {
   SectionLead,
   SectionTitle,
   StackTag,
-  StatusPill,
   TagRow,
   TechItem,
   TechStrip,
@@ -131,11 +130,6 @@ export function HomePage() {
       {/* HERO */}
       <HeroBackdrop id="inicio">
         <HeroInner>
-          <StatusPill>
-            <span className="status-dot" aria-hidden="true" />
-            <span>{PROFILE.availability.badge}</span>
-          </StatusPill>
-
           <AvatarHalo>
             <img src={PROFILE.avatar} alt={PROFILE.name} />
           </AvatarHalo>

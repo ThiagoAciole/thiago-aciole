@@ -25,19 +25,6 @@ export const HeroInner = styled.div`
   gap: 1.5rem;
 `;
 
-export const StatusPill = styled.div`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.38rem 0.95rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--status-color);
-  background: var(--status-bg);
-  border: 1px solid var(--status-border);
-`;
-
 export const AvatarHalo = styled.div`
   position: relative;
   padding: 4px;
