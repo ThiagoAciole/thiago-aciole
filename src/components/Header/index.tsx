@@ -4,20 +4,22 @@ import {
   RiMoonFill,
   RiSunFill,
 } from "@remixicon/react";
-import { Button } from "@radix-ui/themes";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
 import { LogoDark, LogoLight } from "../../assets";
 import { PROFILE } from "../../data/profile";
 import {
-  HeaderWrapper,
-  LeftSlot,
+  BackPill,
+  CenterNav,
+  HeaderInner,
+  HeaderOuter,
+  LeftGroup,
   LogoLink,
-  NavLinkItem,
-  NavLinks,
-  ResumeLabel,
-  RightSlot,
-  ThemeButton,
+  NavAnchor,
+  ResumePill,
+  ResumeText,
+  RightGroup,
+  ThemeToggle,
 } from "./styles";
 
 export function Header() {
@@ -26,36 +28,41 @@ export function Header() {
   const isDetail = pathname.startsWith("/projetos/");
 
   return (
-    <HeaderWrapper>
-      <LeftSlot>
-        {isDetail ? (
-          <Button variant="ghost" color="gray" size="2" asChild>
-            <Link to="/#projetos">
-              <RiArrowLeftLine size={16} />
-              Voltar
+    <HeaderOuter>
+      <HeaderInner>
+        <LeftGroup>
+          <LogoLink>
+            <Link to="/" aria-label="Ir para o início">
+              <img
+                src={theme === "dark" ? LogoDark : LogoLight}
+                alt="Thiago Aciole"
+                width={112}
+              />
             </Link>
-          </Button>
-        ) : (
-          <NavLinks aria-label="Navegação principal">
-            <NavLinkItem href="#projetos">Projetos</NavLinkItem>
-            <NavLinkItem href="#experiencia">Experiência</NavLinkItem>
-          </NavLinks>
+          </LogoLink>
+
+          {isDetail && (
+            <Link to="/#projetos" aria-label="Voltar aos projetos">
+              <BackPill>
+                <RiArrowLeftLine size={15} />
+                <ResumeText>Projetos</ResumeText>
+              </BackPill>
+            </Link>
+          )}
+        </LeftGroup>
+
+        {!isDetail && (
+          <CenterNav aria-label="Navegação principal">
+            <NavAnchor href="#inicio">Início</NavAnchor>
+            <NavAnchor href="#projetos">Projetos</NavAnchor>
+            <NavAnchor href="#experiencia">Experiência</NavAnchor>
+            <NavAnchor href="#stack">Stack</NavAnchor>
+            <NavAnchor href="#contato">Contato</NavAnchor>
+          </CenterNav>
         )}
-      </LeftSlot>
 
-      <LogoLink>
-        <Link to="/" aria-label="Ir para a página inicial">
-          <img
-            src={theme === "dark" ? LogoDark : LogoLight}
-            alt="Thiago Aciole"
-            width={116}
-          />
-        </Link>
-      </LogoLink>
-
-      <RightSlot>
-        <Button variant="soft" color="gray" size="2" asChild>
-          <a
+        <RightGroup>
+          <ResumePill
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -63,20 +70,19 @@ export function Header() {
             aria-label="Baixar currículo em PDF"
           >
             <RiDownloadLine size={15} />
-            <ResumeLabel>Currículo</ResumeLabel>
-          </a>
-        </Button>
+            <ResumeText>Currículo</ResumeText>
+          </ResumePill>
 
-        <ThemeButton
-          variant="soft"
-          color="gray"
-          size="2"
-          onClick={toggleTheme}
-          aria-label={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
-        >
-          {theme === "dark" ? <RiSunFill size={17} /> : <RiMoonFill size={17} />}
-        </ThemeButton>
-      </RightSlot>
-    </HeaderWrapper>
+          <ThemeToggle
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+            title={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+          >
+            {theme === "dark" ? <RiSunFill size={17} /> : <RiMoonFill size={17} />}
+          </ThemeToggle>
+        </RightGroup>
+      </HeaderInner>
+    </HeaderOuter>
   );
 }

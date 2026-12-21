@@ -1,17 +1,19 @@
 import { PROFILE } from "../../data/profile";
 import {
+  FooterCopy,
+  FooterInner,
   FooterLink,
   FooterLinks,
-  StyledFlex,
-  StyledFooterBox,
-  StyledText,
+  StyledFooter,
 } from "./styles";
 
 export const Footer = () => {
   return (
-    <StyledFooterBox>
-      <StyledFlex>
-        <StyledText>© {new Date().getFullYear()} {PROFILE.name}</StyledText>
+    <StyledFooter>
+      <FooterInner>
+        <FooterCopy>
+          © {new Date().getFullYear()} {PROFILE.name} · Campina Grande, PB
+        </FooterCopy>
         <FooterLinks>
           <FooterLink
             href={PROFILE.social.github}
@@ -34,10 +36,10 @@ export const Footer = () => {
             rel="noopener noreferrer"
             download={PROFILE.resumeFileName}
           >
-            Currículo
+            Currículo PDF
           </FooterLink>
         </FooterLinks>
-      </StyledFlex>
-    </StyledFooterBox>
+      </FooterInner>
+    </StyledFooter>
   );
 };

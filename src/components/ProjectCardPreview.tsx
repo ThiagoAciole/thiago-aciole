@@ -1,205 +1,401 @@
 import styled from "styled-components";
-import { Badge, Flex, Text } from "@radix-ui/themes";
 import type { ProjectCase } from "../data/projects";
 import { useTheme } from "../context/ThemeContext";
 
-const PreviewFrame = styled.div`
+const Stage = styled.div<{ $bg?: string }>`
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: var(--radius-3);
   overflow: hidden;
-  background: var(--gray-2);
-  border: 1px solid var(--gray-5);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 1.15rem 1.15rem 0;
+  background: ${({ $bg }) => $bg ?? "var(--surface-elevated)"};
+  border-bottom: 1px solid var(--hairline);
 `;
 
-const PreviewImg = styled.img`
+const BrowserFrame = styled.div`
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  transition: transform 0.3s ease;
-`;
-
-const MiniSurface = styled.div`
-  width: 100%;
-  height: 100%;
-  padding: 1rem 1.15rem;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  background: linear-gradient(180deg, var(--gray-2) 0%, var(--gray-3) 100%);
-`;
-
-const TerminalSurface = styled.div`
-  width: 100%;
-  height: 100%;
-  padding: 0.9rem 1rem;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
   background: #0d0d10;
-  color: #e4e4e7;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  line-height: 1.5;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 0;
+  box-shadow: var(--stage-shadow);
+  transform: translateY(4px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 `;
 
-const TerminalBar = styled.div`
+const WindowBar = styled.div`
+  height: 24px;
+  padding: 0 10px;
   display: flex;
   align-items: center;
   gap: 5px;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
 `;
 
-const Dot = styled.span<{ $color: string }>`
-  width: 7px;
-  height: 7px;
+const TrafficDot = styled.span<{ $color: string }>`
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 999px;
   background: ${({ $color }) => $color};
 `;
 
-const MiniBtn = styled.span<{ $primary?: boolean }>`
-  display: inline-flex;
+const UrlBar = styled.span`
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.48);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+`;
+
+const BrowserImg = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+`;
+
+const ConsoleStage = styled.div`
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.28rem 0.6rem;
-  border-radius: 6px;
-  font-size: 0.68rem;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(239, 68, 68, 0.2), transparent 65%),
+    #121014;
+  border-bottom: 1px solid var(--hairline);
+`;
+
+const ConsoleBezel = styled.div`
+  position: relative;
+  width: 92%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  padding: 7px 18px;
+  background: linear-gradient(145deg, #27272e, #15151a);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--stage-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  &::before {
+    left: 6px;
+  }
+  &::after {
+    right: 6px;
+  }
+`;
+
+const ConsoleScreen = styled.img`
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+`;
+
+const UiStage = styled.div`
+  width: 100%;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 12px 12px 0 0;
+  background: #16161d;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-bottom: 0;
+  box-shadow: var(--stage-shadow);
+  transform: translateY(4px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+`;
+
+const UiPill = styled.span<{ $solid?: boolean; $green?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 0.62rem;
   font-weight: 600;
-  background: ${({ $primary }) => ($primary ? "var(--gray-12)" : "var(--gray-4)")};
-  color: ${({ $primary }) => ($primary ? "var(--gray-1)" : "var(--gray-12)")};
+  background: ${({ $solid, $green }) =>
+    $solid
+      ? "#f4f4f5"
+      : $green
+        ? "rgba(16, 185, 129, 0.16)"
+        : "rgba(255, 255, 255, 0.08)"};
+  color: ${({ $solid, $green }) =>
+    $solid ? "#111114" : $green ? "#34d399" : "#d4d4d8"};
+  border: 1px solid
+    ${({ $solid, $green }) =>
+      $solid
+        ? "transparent"
+        : $green
+          ? "rgba(16, 185, 129, 0.3)"
+          : "rgba(255, 255, 255, 0.08)"};
+`;
+
+const TermStage = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  background: #0b0b0e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 0;
+  box-shadow: var(--stage-shadow);
+  transform: translateY(4px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+`;
+
+const TermBody = styled.div`
+  padding: 0.85rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+`;
+
+const ApolStage = styled.div<{ $dark: boolean }>`
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: ${({ $dark }) =>
+    $dark
+      ? "radial-gradient(circle at 50% 40%, rgba(253, 127, 164, 0.18), transparent 65%), #181718"
+      : "radial-gradient(circle at 50% 40%, rgba(253, 127, 164, 0.22), transparent 65%), #f5f3f5"};
+  border-bottom: 1px solid var(--hairline);
+`;
+
+const ApolMeta = styled.div<{ $dark: boolean }>`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  span {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: ${({ $dark }) =>
+      $dark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)"};
+    border: 1px solid
+      ${({ $dark }) => ($dark ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.09)")};
+    color: ${({ $dark }) => ($dark ? "#e4e4e7" : "#27272a")};
+  }
 `;
 
 export function ProjectCardPreview({ project }: { project: ProjectCase }) {
   const { theme } = useTheme();
-  const { cardPreview } = project;
+  const { cardPreview, slug } = project;
+
+  if (slug === "gamelabs" && cardPreview.src) {
+    return (
+      <ConsoleStage className="preview-stage">
+        <ConsoleBezel className="preview-inner">
+          <ConsoleScreen
+            src={cardPreview.src}
+            alt={cardPreview.alt ?? project.title}
+            loading="lazy"
+          />
+        </ConsoleBezel>
+      </ConsoleStage>
+    );
+  }
 
   if (cardPreview.type === "image" && cardPreview.src) {
+    const tint =
+      slug === "vexto"
+        ? "radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.22), transparent 68%), #13151d"
+        : "radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.18), transparent 68%), #161412";
+    const barLabel =
+      slug === "vexto" ? "vexto.app / pedidos" : "Screenshot Draw · GTK4";
+
     return (
-      <PreviewFrame>
-        <PreviewImg src={cardPreview.src} alt={cardPreview.alt ?? project.title} loading="lazy" />
-      </PreviewFrame>
+      <Stage $bg={tint} className="preview-stage">
+        <BrowserFrame className="preview-inner">
+          <WindowBar>
+            <TrafficDot $color="#ef4444" />
+            <TrafficDot $color="#f59e0b" />
+            <TrafficDot $color="#10b981" />
+            <UrlBar>{barLabel}</UrlBar>
+          </WindowBar>
+          <BrowserImg
+            src={cardPreview.src}
+            alt={cardPreview.alt ?? project.title}
+            loading="lazy"
+          />
+        </BrowserFrame>
+      </Stage>
     );
   }
 
   if (cardPreview.type === "acioleui") {
     return (
-      <PreviewFrame>
-        <MiniSurface>
-          <Flex justify="between" align="center">
-            <Text size="1" weight="bold" style={{ color: "var(--gray-12)" }}>
-              acioleui
-            </Text>
-            <Badge color="gray" variant="soft" size="1">
-              55+ componentes
-            </Badge>
-          </Flex>
+      <Stage
+        $bg="radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.24), transparent 68%), #13121a"
+        className="preview-stage"
+      >
+        <UiStage className="preview-inner">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ color: "#f4f4f5", fontWeight: 700, fontSize: "0.78rem" }}>
+              AcioleUI
+            </span>
+            <span
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "0.58rem",
+                color: "#c4b5fd",
+              }}
+            >
+              npm i acioleui
+            </span>
+          </div>
 
-          <Flex gap="2" wrap="wrap" align="center">
-            <MiniBtn $primary>Primário</MiniBtn>
-            <MiniBtn>Secundário</MiniBtn>
-            <Badge color="green" variant="soft" size="1">
-              Online
-            </Badge>
-            <Badge color="gray" variant="outline" size="1">
-              Tokens
-            </Badge>
-          </Flex>
+          <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+            <UiPill $solid>Primário</UiPill>
+            <UiPill>Secundário</UiPill>
+            <UiPill $green>Publicado</UiPill>
+            <UiPill>55+ comps</UiPill>
+          </div>
 
           <svg
-            viewBox="0 0 220 56"
+            viewBox="0 0 240 62"
             width="100%"
-            height="56"
+            height="62"
             role="img"
-            aria-label="Prévia de gráfico de barras do AcioleUI"
+            aria-label="Prévia de gráfico de barras AcioleUI"
           >
             {[
               { x: 6, h: 24, active: false },
-              { x: 36, h: 36, active: false },
-              { x: 66, h: 28, active: false },
-              { x: 96, h: 48, active: true },
-              { x: 126, h: 34, active: false },
-              { x: 156, h: 42, active: false },
-              { x: 186, h: 30, active: false },
+              { x: 38, h: 38, active: false },
+              { x: 70, h: 30, active: false },
+              { x: 102, h: 52, active: true },
+              { x: 134, h: 36, active: false },
+              { x: 166, h: 46, active: false },
+              { x: 198, h: 34, active: false },
             ].map((bar) => (
               <rect
                 key={bar.x}
                 x={bar.x}
-                y={52 - bar.h}
-                width="20"
+                y={58 - bar.h}
+                width="22"
                 height={bar.h}
-                rx="4"
-                fill={bar.active ? "var(--gray-12)" : "var(--gray-6)"}
+                rx="5"
+                fill={bar.active ? "#a78bfa" : "rgba(255,255,255,0.14)"}
               />
             ))}
           </svg>
-        </MiniSurface>
-      </PreviewFrame>
+        </UiStage>
+      </Stage>
     );
   }
 
   if (cardPreview.type === "enxutoken") {
     return (
-      <PreviewFrame>
-        <TerminalSurface>
-          <TerminalBar>
-            <Dot $color="#ef4444" />
-            <Dot $color="#f59e0b" />
-            <Dot $color="#10b981" />
-            <span style={{ marginLeft: "6px", color: "#a1a1aa" }}>enxutoken run</span>
-          </TerminalBar>
-
-          <div style={{ display: "grid", gap: "2px" }}>
-            <div style={{ color: "#71717a" }}>$ npm test | enxutoken reduce</div>
-            <div style={{ color: "#d4d4d8" }}>ℹ 420 linhas repetidas agrupadas</div>
-            <div style={{ color: "#f87171" }}>✖ error: timeout on /api/sync (preservado)</div>
-            <div style={{ color: "#34d399" }}>
-              [enxutoken] 48.200 → 1.940 chars · expand a3f91c
+      <Stage
+        $bg="radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.2), transparent 68%), #101614"
+        className="preview-stage"
+      >
+        <TermStage className="preview-inner">
+          <WindowBar>
+            <TrafficDot $color="#ef4444" />
+            <TrafficDot $color="#f59e0b" />
+            <TrafficDot $color="#10b981" />
+            <UrlBar>enxutoken — terminal</UrlBar>
+          </WindowBar>
+          <TermBody>
+            <div>
+              <div style={{ color: "#71717a" }}>$ enxutoken run &quot;npm test&quot;</div>
+              <div style={{ color: "#d4d4d8" }}>ℹ 420 linhas repetidas agrupadas</div>
+              <div style={{ color: "#f87171" }}>✖ timeout /api/sync (preservado)</div>
+              <div style={{ color: "#34d399" }}>
+                → 48.2k → 1.9k chars · expand a3f91c
+              </div>
             </div>
-          </div>
-
-          <div style={{ display: "flex", justifyContent: "space-between", color: "#71717a", fontSize: "0.62rem" }}>
-            <span>93 testes automatizados</span>
-            <span>fail-open</span>
-          </div>
-        </TerminalSurface>
-      </PreviewFrame>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                color: "#71717a",
+                fontSize: "0.58rem",
+                paddingTop: "0.4rem",
+                borderTop: "1px solid rgba(255,255,255,0.06)",
+              }}
+            >
+              <span>93 testes</span>
+              <span>zero deps</span>
+              <span>fail-open</span>
+            </div>
+          </TermBody>
+        </TermStage>
+      </Stage>
     );
   }
 
   // apolos
+  const isDark = theme === "dark";
   return (
-    <PreviewFrame style={{ background: theme === "dark" ? "#181718" : "#f5f3f5" }}>
-      <MiniSurface
+    <ApolStage $dark={isDark} className="preview-stage">
+      <img
+        src={
+          isDark
+            ? "/projects/apolos/apolos-logo.svg"
+            : "/projects/apolos/apolos-logo-light.svg"
+        }
+        alt="ApolOS"
+        className="preview-inner"
         style={{
-          background: theme === "dark" ? "#181718" : "#f5f3f5",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "0.85rem",
+          maxWidth: "72%",
+          height: "auto",
+          transition: "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
         }}
-      >
-        <img
-          src={theme === "dark" ? "/projects/apolos/apolos-logo.svg" : "/projects/apolos/apolos-logo-light.svg"}
-          alt="ApolOS"
-          style={{ maxWidth: "74%", height: "auto" }}
-        />
-        <Flex gap="2" wrap="wrap" justify="center">
-          <Badge color="gray" variant="soft" size="1">
-            Linux 7.1.2
-          </Badge>
-          <Badge color="gray" variant="soft" size="1">
-            RK3326
-          </Badge>
-          <Badge color="gray" variant="soft" size="1">
-            Boot ~2s
-          </Badge>
-        </Flex>
-      </MiniSurface>
-    </PreviewFrame>
+      />
+      <ApolMeta $dark={isDark}>
+        <span>Linux 7.1.2</span>
+        <span>RK3326</span>
+        <span>Boot ~2s</span>
+        <span>GPL-3.0</span>
+      </ApolMeta>
+    </ApolStage>
   );
 }

@@ -1,43 +1,47 @@
 import styled from "styled-components";
-import { Box, Flex, Text } from "@radix-ui/themes";
 
-export const StyledFooterBox = styled(Box)`
-  margin-top: 2rem;
-  padding: 1.5rem 1.25rem;
-  border-top: 1px solid var(--gray-6);
+export const StyledFooter = styled.footer`
+  width: 100%;
+  margin-top: 4rem;
+  border-top: 1px solid var(--hairline);
 `;
 
-export const StyledFlex = styled(Flex)`
-  max-width: 1000px;
+export const FooterInner = styled.div`
+  max-width: 1080px;
   margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
 
   @media (min-width: 640px) {
     flex-direction: row;
+    padding: 2rem 1.75rem;
   }
 `;
 
-export const StyledText = styled(Text)`
-  font-size: 0.875rem;
-  color: var(--gray-11);
+export const FooterCopy = styled.p`
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-subtle);
 `;
 
-export const FooterLinks = styled(Flex)`
+export const FooterLinks = styled.div`
+  display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
   justify-content: center;
 `;
 
 export const FooterLink = styled.a`
-  font-size: 0.875rem;
-  color: var(--gray-11);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
   transition: color 0.15s ease;
 
   &:hover {
-    color: var(--gray-12);
+    color: var(--ink);
   }
 `;

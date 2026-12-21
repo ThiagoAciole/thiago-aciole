@@ -1,23 +1,51 @@
 import styled from "styled-components";
-import { Flex, Grid, Text } from "@radix-ui/themes";
 import { useTheme } from "../../../context/ThemeContext";
 
 const BrandBanner = styled.div<{ $dark: boolean }>`
-  padding: 2.5rem 1.5rem;
-  border-radius: var(--radius-3);
-  border: 1px solid var(--gray-5);
-  background: ${({ $dark }) => ($dark ? "#181718" : "#f5f3f5")};
+  padding: 3rem 1.75rem;
+  border-radius: 24px;
+  border: 1px solid var(--hairline);
+  background: ${({ $dark }) =>
+    $dark
+      ? "radial-gradient(60% 70% at 50% 35%, rgba(253, 127, 164, 0.18), transparent 70%), #181718"
+      : "radial-gradient(60% 70% at 50% 35%, rgba(253, 127, 164, 0.22), transparent 70%), #f5f3f5"};
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.9rem;
+  box-shadow: var(--card-shadow);
+`;
+
+const SpecGrid = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+
+  @media (min-width: 680px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 `;
 
 const SpecCard = styled.div`
-  padding: 1rem 1.15rem;
-  border-radius: var(--radius-3);
-  background: var(--gray-2);
-  border: 1px solid var(--gray-5);
+  padding: 1.35rem 1.45rem;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+
+  h4 {
+    margin: 0 0 0.45rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
 `;
 
 const SPECS = [
@@ -29,7 +57,7 @@ const SPECS = [
   {
     title: "Kernel Linux 7.1.2",
     detail:
-      "4 patches específicos cobrindo inicialização de vídeo, sequência de sleep/display-on, serialização MMC e detecção de carregador DC no RK817.",
+      "4 patches cobrindo inicialização de vídeo, sequência sleep/display-on, serialização MMC e detecção de carregador DC no RK817.",
   },
   {
     title: "Dual-SD (TF1 + TF2)",
@@ -39,46 +67,46 @@ const SPECS = [
   {
     title: "Multilib armhf + OpenGL 3.1",
     detail:
-      "Camada Debian 12 (bookworm) 32-bit com Mesa Panfrost, GLVND e SDL 2.32.10 cross-compilado para rodar ports 32 e 64 bits.",
+      "Camada Debian 12 (bookworm) 32-bit com Mesa Panfrost, GLVND e SDL 2.32.10 cross-compilado para ports 32 e 64 bits.",
   },
 ];
 
 export function ApolOSShowcase() {
   const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
-    <Flex direction="column" gap="4">
-      <BrandBanner $dark={theme === "dark"}>
+    <div>
+      <BrandBanner $dark={isDark}>
         <img
           src={
-            theme === "dark"
+            isDark
               ? "/projects/apolos/apolos-logo.svg"
               : "/projects/apolos/apolos-logo-light.svg"
           }
           alt="ApolOS"
           style={{ maxWidth: 420, width: "100%", height: "auto" }}
         />
-        <Text
-          size="2"
-          align="center"
-          style={{ color: theme === "dark" ? "#d4d4d8" : "#52525b" }}
+        <span
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "0.78rem",
+            color: isDark ? "#d4d4d8" : "#52525b",
+            textAlign: "center",
+          }}
         >
-          Baseado em ZyperOS v1.1.2-rc.3 · R36H Pro Max (HL-R45H-V22 / RK3326)
-        </Text>
+          ZyperOS v1.1.2-rc.3 base · R36H Pro Max (HL-R45H-V22 / RK3326)
+        </span>
       </BrandBanner>
 
-      <Grid columns={{ initial: "1", sm: "2" }} gap="3">
+      <SpecGrid>
         {SPECS.map((spec) => (
           <SpecCard key={spec.title}>
-            <Text as="div" size="3" weight="bold" mb="1" style={{ color: "var(--gray-12)" }}>
-              {spec.title}
-            </Text>
-            <Text as="div" size="2" style={{ color: "var(--gray-11)", lineHeight: 1.55 }}>
-              {spec.detail}
-            </Text>
+            <h4>{spec.title}</h4>
+            <p>{spec.detail}</p>
           </SpecCard>
         ))}
-      </Grid>
-    </Flex>
+      </SpecGrid>
+    </div>
   );
 }

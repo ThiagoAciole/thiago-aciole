@@ -1,28 +1,22 @@
-import { Fragment, useEffect, useState } from "react";
-import { Badge, Button, Flex, IconButton, Tabs, Text } from "@radix-ui/themes";
+import { useEffect, useState } from "react";
 import {
-  RiArrowRightLine,
-  RiBarChartBoxLine,
-  RiBriefcase4Line,
-  RiBuildingLine,
+  RiArrowRightUpLine,
   RiCheckLine,
-  RiCodeSSlashLine,
+  RiCodeBoxLine,
   RiDownloadLine,
   RiGithubFill,
   RiGraduationCapLine,
+  RiLayoutMasonryLine,
   RiLinkedinFill,
   RiMailLine,
-  RiMapPinLine,
-  RiStackLine,
+  RiPaletteLine,
+  RiServerLine,
+  RiShieldCheckLine,
+  RiSmartphoneLine,
+  RiSwapLine,
+  RiStore2Line,
 } from "@remixicon/react";
 import { Link } from "react-router-dom";
-import { AppWrapper, ContentGrid } from "../../app/styles";
-import {
-  AvatarProfiler,
-  ButtonGroup,
-  CardContainer,
-  LineExperience,
-} from "../../components";
 import { ProjectCardPreview } from "../../components/ProjectCardPreview";
 import { EDUCATION, EXPERIENCES, IFOOD_IMPACT } from "../../data/experience";
 import { PROFILE } from "../../data/profile";
@@ -33,30 +27,85 @@ import {
 } from "../../data/projects";
 import { SKILL_GROUPS } from "../../data/skills";
 import {
-  CtaContent,
-  DescriptionText,
-  HighlightGrid,
-  HighlightItem,
-  HighlightLabel,
-  HighlightValue,
-  IdText,
-  ImpactList,
-  InfoItem,
-  InfoWrapper,
-  Line,
-  NameText,
-  NameWrapper,
-  ProfilerWrapper,
-  ProjectBody,
-  ProjectCard,
-  ProjectFooter,
+  AvatarHalo,
+  BentoCard,
+  BentoGrid,
+  BentoText,
+  BentoTitle,
+  CaseLink,
+  CompanyLogo,
+  ContentContainer,
+  CtaHeading,
+  CtaSpotlight,
+  EducationBar,
+  Eyebrow,
+  FilterPill,
+  FilterRow,
+  GradientText,
+  HeroBackdrop,
+  HeroInner,
+  HeroSubtitle,
+  HeroTitle,
+  IconCircle,
+  IconMedallion,
+  MetricItem,
+  MetricLabel,
+  MetricsBar,
+  MetricValue,
+  PageShell,
+  PillActions,
+  PrimaryPill,
+  ProjectCardArticle,
+  ProjectCardBody,
+  ProjectCardFooter,
+  ProjectDesc,
+  ProjectEyebrow,
+  ProjectMetaRow,
   ProjectsGrid,
-  SkillChip,
-  SkillChipGrid,
-  StatusBadge,
+  ProjectTitle,
+  SecondaryLinkPill,
+  SecondaryPill,
+  SectionBlock,
+  SectionHeader,
+  SectionLead,
+  SectionTitle,
+  StackTag,
+  StatusPill,
+  TagRow,
+  TechItem,
+  TechStrip,
+  Timeline,
+  TimelineDate,
+  TimelineHeader,
+  TimelineRole,
+  TimelineRow,
+  TimelineSummary,
 } from "./styles";
 
 const IFOOD_ICON = "https://t.ctcdn.com.br/0th0X8ke689lXvUHR-b5z7zM1cw=/i489933.jpeg";
+
+const TECH_LOGOS = [
+  { name: "React", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+  { name: "TypeScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
+  { name: "JavaScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
+  { name: "Vite", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" },
+  { name: "Node.js", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
+  { name: "Kotlin", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" },
+  { name: "Android", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" },
+  { name: "C++", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" },
+  { name: "Figma", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" },
+  { name: "PostgreSQL", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
+  { name: "Docker", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
+  { name: "Linux", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" },
+];
+
+const IMPACT_ICONS = [RiStore2Line, RiSwapLine, RiSmartphoneLine, RiShieldCheckLine];
+const SKILL_ICONS: Record<string, typeof RiLayoutMasonryLine> = {
+  frontend: RiCodeBoxLine,
+  design: RiPaletteLine,
+  mobile: RiSmartphoneLine,
+  backend: RiServerLine,
+};
 
 export function HomePage() {
   const [filter, setFilter] = useState<"Todos" | ProjectCategory>("Todos");
@@ -82,338 +131,305 @@ export function HomePage() {
   }
 
   return (
-    <AppWrapper>
-      {/* Hero / Profiler */}
-      <CardContainer>
-        <ProfilerWrapper>
-          <StatusBadge>
+    <PageShell>
+      {/* HERO */}
+      <HeroBackdrop id="inicio">
+        <HeroInner>
+          <StatusPill>
             <span className="status-dot" aria-hidden="true" />
             <span>{PROFILE.availability.badge}</span>
-          </StatusBadge>
+          </StatusPill>
 
-          <AvatarProfiler />
+          <AvatarHalo>
+            <img src={PROFILE.avatar} alt={PROFILE.name} />
+          </AvatarHalo>
 
-          <NameWrapper>
-            <NameText as="div">{PROFILE.name}</NameText>
-            <IdText as="div">{PROFILE.handle}</IdText>
-          </NameWrapper>
+          <HeroTitle>
+            Construo interfaces e produtos que{" "}
+            <GradientText>escalam de verdade.</GradientText>
+          </HeroTitle>
 
-          <DescriptionText as="div">{PROFILE.summary}</DescriptionText>
+          <HeroSubtitle>{PROFILE.summary}</HeroSubtitle>
 
-          <InfoWrapper>
-            <InfoItem>
-              <RiBuildingLine size={16} />
-              <span>Ex-iFood · ~5 anos</span>
-            </InfoItem>
-            <InfoItem>
-              <RiMapPinLine size={16} />
-              <span>{PROFILE.availability.detail}</span>
-            </InfoItem>
-          </InfoWrapper>
+          <PillActions>
+            <PrimaryPill
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download={PROFILE.resumeFileName}
+            >
+              <RiDownloadLine size={17} />
+              Baixar Currículo (PDF)
+            </PrimaryPill>
 
-          <Flex gap="3" wrap="wrap" justify="center">
-            <Button size="3" variant="solid" highContrast asChild>
-              <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                download={PROFILE.resumeFileName}
-              >
-                <RiDownloadLine size={17} />
-                Baixar Currículo (PDF)
-              </a>
-            </Button>
-
-            <Button size="3" variant="soft" color="gray" onClick={handleCopyEmail}>
+            <SecondaryPill type="button" onClick={handleCopyEmail}>
               {copied ? <RiCheckLine size={17} /> : <RiMailLine size={17} />}
               {copied ? "E-mail copiado!" : "Copiar E-mail"}
-            </Button>
-          </Flex>
+            </SecondaryPill>
 
-          <ButtonGroup />
+            <IconCircle
+              href={PROFILE.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <RiLinkedinFill size={20} />
+            </IconCircle>
 
-          <HighlightGrid>
+            <IconCircle
+              href={PROFILE.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <RiGithubFill size={20} />
+            </IconCircle>
+          </PillActions>
+
+          <MetricsBar>
             {PROFILE.highlights.map((item) => (
-              <HighlightItem key={item.value}>
-                <HighlightValue>{item.value}</HighlightValue>
-                <HighlightLabel>{item.label}</HighlightLabel>
-              </HighlightItem>
+              <MetricItem key={item.value}>
+                <MetricValue>{item.value}</MetricValue>
+                <MetricLabel>{item.label}</MetricLabel>
+              </MetricItem>
             ))}
-          </HighlightGrid>
-        </ProfilerWrapper>
-      </CardContainer>
+          </MetricsBar>
+        </HeroInner>
+      </HeroBackdrop>
 
-      {/* Featured Projects */}
-      <CardContainer
-        id="projetos"
-        title="Projetos em Destaque"
-        icon={<RiStackLine size={18} />}
-      >
-        <Tabs.Root
-          value={filter}
-          onValueChange={(value) =>
-            setFilter(value as "Todos" | ProjectCategory)
-          }
-        >
-          <Tabs.List
-            justify="center"
-            wrap="wrap"
-            style={{ marginBottom: "1.25rem" }}
-          >
+      <ContentContainer>
+        {/* EXPERIÊNCIA COM */}
+        <SectionBlock aria-label="Tecnologias principais">
+          <Eyebrow>Experiência com</Eyebrow>
+          <TechStrip>
+            {TECH_LOGOS.map((tech) => (
+              <TechItem key={tech.name} title={tech.name}>
+                <img src={tech.src} alt="" aria-hidden="true" loading="lazy" />
+                <span>{tech.name}</span>
+              </TechItem>
+            ))}
+          </TechStrip>
+        </SectionBlock>
+
+        {/* PROJETOS */}
+        <SectionBlock id="projetos">
+          <SectionHeader>
+            <Eyebrow>Portfólio selecionado</Eyebrow>
+            <SectionTitle>Projetos em Destaque</SectionTitle>
+            <SectionLead>
+              Cada projeto possui uma página própria de apresentação detalhando
+              decisões de arquitetura, interface e o que agrega para times de
+              engenharia.
+            </SectionLead>
+          </SectionHeader>
+
+          <FilterRow role="tablist" aria-label="Filtrar projetos por área">
             {PROJECT_FILTERS.map((cat) => (
-              <Tabs.Trigger key={cat} value={cat}>
+              <FilterPill
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={filter === cat}
+                $active={filter === cat}
+                onClick={() => setFilter(cat)}
+              >
                 {cat}
-              </Tabs.Trigger>
+              </FilterPill>
             ))}
-          </Tabs.List>
-        </Tabs.Root>
+          </FilterRow>
 
-        <ProjectsGrid>
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.slug} size="2" variant="surface">
-              <Flex direction="column" height="100%">
+          <ProjectsGrid>
+            {visibleProjects.map((project) => (
+              <ProjectCardArticle key={project.slug} $accent={project.accent}>
                 <Link
                   to={`/projetos/${project.slug}`}
-                  aria-label={`Ver apresentação do projeto ${project.title}`}
+                  aria-label={`Abrir apresentação do projeto ${project.title}`}
                 >
                   <ProjectCardPreview project={project} />
                 </Link>
 
-                <ProjectBody>
-                  <Flex align="center" justify="between" gap="2">
-                    <Badge color="gray" variant="soft" size="1">
-                      {project.category}
-                    </Badge>
-                    <Text
-                      size="1"
-                      style={{ color: "var(--gray-10)", fontFamily: "var(--font-mono)" }}
-                    >
-                      {project.year}
-                    </Text>
-                  </Flex>
+                <ProjectCardBody>
+                  <ProjectMetaRow>
+                    <ProjectEyebrow>
+                      {project.category} · {project.year}
+                    </ProjectEyebrow>
+                  </ProjectMetaRow>
 
                   <Link to={`/projetos/${project.slug}`}>
-                    <Text
-                      as="div"
-                      size="4"
-                      weight="bold"
-                      style={{ color: "var(--gray-12)" }}
-                    >
-                      {project.title}
-                    </Text>
+                    <ProjectTitle>{project.title}</ProjectTitle>
                   </Link>
 
-                  <Text
-                    as="div"
-                    size="2"
-                    style={{ color: "var(--gray-11)", lineHeight: 1.5 }}
-                  >
-                    {project.shortPitch}
-                  </Text>
+                  <ProjectDesc>{project.shortPitch}</ProjectDesc>
 
-                  <Flex gap="1" wrap="wrap" mt="1">
+                  <TagRow>
                     {project.stack.slice(0, 4).map((tech) => (
-                      <Badge key={tech} color="gray" variant="outline" size="1">
-                        {tech}
-                      </Badge>
+                      <StackTag key={tech}>{tech}</StackTag>
                     ))}
-                  </Flex>
-                </ProjectBody>
+                  </TagRow>
 
-                <ProjectFooter>
-                  <Button variant="ghost" color="gray" size="2" highContrast asChild>
+                  <ProjectCardFooter>
                     <Link to={`/projetos/${project.slug}`}>
-                      Ver apresentação
-                      <RiArrowRightLine size={15} />
+                      <CaseLink>
+                        Ver case
+                        <RiArrowRightUpLine size={16} />
+                      </CaseLink>
                     </Link>
-                  </Button>
 
-                  <IconButton
-                    variant="ghost"
-                    color="gray"
-                    size="2"
-                    asChild
-                    aria-label={`Repositório GitHub de ${project.title}`}
-                  >
                     <a
                       href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`GitHub de ${project.title}`}
+                      title={`Ver ${project.title} no GitHub`}
+                      style={{ color: "var(--ink-muted)", display: "inline-flex" }}
                     >
-                      <RiGithubFill size={18} />
+                      <RiGithubFill size={19} />
                     </a>
-                  </IconButton>
-                </ProjectFooter>
-              </Flex>
-            </ProjectCard>
-          ))}
-        </ProjectsGrid>
-      </CardContainer>
-
-      {/* Experience & Skills (original 2-column grid) */}
-      <ContentGrid>
-        <CardContainer
-          id="experiencia"
-          title="Experiência"
-          icon={<RiBriefcase4Line size={18} />}
-        >
-          <Flex gap="4" direction="column">
-            {EXPERIENCES.map((exp, index) => (
-              <Fragment key={exp.title}>
-                {index !== 0 && <Line />}
-                <LineExperience
-                  job={exp.title}
-                  company={exp.company}
-                  date={exp.period}
-                  icon={IFOOD_ICON}
-                  summary={exp.summary}
-                />
-              </Fragment>
+                  </ProjectCardFooter>
+                </ProjectCardBody>
+              </ProjectCardArticle>
             ))}
+          </ProjectsGrid>
+        </SectionBlock>
 
-            <Line />
+        {/* EXPERIÊNCIA NO IFOOD */}
+        <SectionBlock id="experiencia">
+          <SectionHeader>
+            <Eyebrow>Trajetória</Eyebrow>
+            <SectionTitle>Experiência no iFood</SectionTitle>
+            <SectionLead>
+              Quase 5 anos construindo produtos para parceiros e operações de
+              varejo alimentar — começando em Product Design até Frontend
+              Engineer (i10).
+            </SectionLead>
+          </SectionHeader>
 
-            <div>
-              <Text
-                as="div"
-                size="2"
-                weight="bold"
-                mb="2"
-                style={{ color: "var(--gray-12)" }}
-              >
-                Principais entregas no iFood
-              </Text>
-              <ImpactList>
-                {IFOOD_IMPACT.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}:</strong> {item.description}
-                  </li>
-                ))}
-              </ImpactList>
-            </div>
+          <Timeline>
+            {EXPERIENCES.map((exp) => (
+              <TimelineRow key={exp.title}>
+                <CompanyLogo src={IFOOD_ICON} alt={exp.company} loading="lazy" />
+                <div>
+                  <TimelineHeader>
+                    <TimelineRole>{exp.title}</TimelineRole>
+                    <TimelineDate>{exp.period}</TimelineDate>
+                  </TimelineHeader>
+                  <TimelineSummary>{exp.summary}</TimelineSummary>
+                </div>
+              </TimelineRow>
+            ))}
+          </Timeline>
 
-            <Line />
+          <BentoGrid>
+            {IFOOD_IMPACT.map((item, idx) => {
+              const Icon = IMPACT_ICONS[idx % IMPACT_ICONS.length];
+              return (
+                <BentoCard key={item.title}>
+                  <IconMedallion>
+                    <Icon size={19} />
+                  </IconMedallion>
+                  <BentoTitle>{item.title}</BentoTitle>
+                  <BentoText>{item.description}</BentoText>
+                </BentoCard>
+              );
+            })}
+          </BentoGrid>
 
-            <Flex gap="2" align="start">
-              <RiGraduationCapLine
-                size={18}
-                style={{ color: "var(--gray-11)", marginTop: 2, flexShrink: 0 }}
-              />
+          <EducationBar>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <RiGraduationCapLine size={20} style={{ color: "var(--ink-muted)" }} />
               <div>
-                <Text as="div" size="2" weight="bold" style={{ color: "var(--gray-12)" }}>
+                <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "var(--ink)" }}>
                   {EDUCATION.course}
-                </Text>
-                <Text as="div" size="1" style={{ color: "var(--gray-11)" }}>
-                  {EDUCATION.institution} · {EDUCATION.status}
-                </Text>
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "var(--ink-muted)" }}>
+                  {EDUCATION.institution}
+                </div>
               </div>
-            </Flex>
-          </Flex>
-        </CardContainer>
+            </div>
+            <StackTag>{EDUCATION.status}</StackTag>
+          </EducationBar>
+        </SectionBlock>
 
-        <CardContainer
-          id="stack"
-          title="Skills & Stack"
-          icon={<RiBarChartBoxLine size={18} />}
-        >
-          <Tabs.Root defaultValue={SKILL_GROUPS[0].id}>
-            <Tabs.List justify="center" wrap="wrap" style={{ marginBottom: "1.25rem" }}>
-              {SKILL_GROUPS.map((group) => (
-                <Tabs.Trigger key={group.id} value={group.id}>
-                  {group.id === "frontend"
-                    ? "Frontend"
-                    : group.id === "design"
-                      ? "Design & UX"
-                      : group.id === "mobile"
-                        ? "Mobile"
-                        : "Backend & QA"}
-                </Tabs.Trigger>
-              ))}
-            </Tabs.List>
+        {/* STACK */}
+        <SectionBlock id="stack">
+          <SectionHeader>
+            <Eyebrow>Competências</Eyebrow>
+            <SectionTitle>Stack Técnica</SectionTitle>
+            <SectionLead>
+              Ferramentas que uso no dia a dia para tirar produtos do Figma e
+              entregar em produção com qualidade.
+            </SectionLead>
+          </SectionHeader>
 
-            {SKILL_GROUPS.map((group) => (
-              <Tabs.Content key={group.id} value={group.id}>
-                <Flex direction="column" gap="3">
-                  <Text
-                    as="div"
-                    size="2"
-                    style={{ color: "var(--gray-11)", textAlign: "center" }}
-                  >
+          <BentoGrid>
+            {SKILL_GROUPS.map((group) => {
+              const Icon = SKILL_ICONS[group.id] ?? RiLayoutMasonryLine;
+              return (
+                <BentoCard key={group.id}>
+                  <IconMedallion>
+                    <Icon size={19} />
+                  </IconMedallion>
+                  <BentoTitle>{group.title}</BentoTitle>
+                  <BentoText style={{ marginBottom: "1rem" }}>
                     {group.description}
-                  </Text>
-                  <SkillChipGrid>
+                  </BentoText>
+                  <TagRow>
                     {group.skills.map((skill) => (
-                      <SkillChip key={skill}>
-                        <span>{skill}</span>
-                        <RiCodeSSlashLine
-                          size={14}
-                          style={{ color: "var(--gray-9)", flexShrink: 0 }}
-                        />
-                      </SkillChip>
+                      <StackTag key={skill}>{skill}</StackTag>
                     ))}
-                  </SkillChipGrid>
-                </Flex>
-              </Tabs.Content>
-            ))}
-          </Tabs.Root>
-        </CardContainer>
-      </ContentGrid>
+                  </TagRow>
+                </BentoCard>
+              );
+            })}
+          </BentoGrid>
+        </SectionBlock>
 
-      {/* Recruiter CTA */}
-      <CardContainer id="contato">
-        <CtaContent>
-          <Text
-            as="div"
-            size="5"
-            weight="bold"
-            style={{ color: "var(--gray-12)", maxWidth: 620 }}
-          >
-            Buscando um engenheiro frontend com base em Product Design e entrega ponta a ponta?
-          </Text>
-          <Text as="div" size="2" style={{ color: "var(--gray-11)", maxWidth: 520 }}>
-            Estou disponível para oportunidades remotas ou híbridas (Campina Grande, PB). Meu currículo atualizado está a um clique.
-          </Text>
-          <Flex gap="3" wrap="wrap" justify="center">
-            <Button size="3" variant="solid" highContrast asChild>
-              <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                download={PROFILE.resumeFileName}
-              >
-                <RiDownloadLine size={17} />
-                Baixar Currículo (PDF)
-              </a>
-            </Button>
-            <Button size="3" variant="soft" color="gray" asChild>
-              <a
-                href={PROFILE.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <RiLinkedinFill size={17} />
-                LinkedIn
-              </a>
-            </Button>
-            <Button size="3" variant="soft" color="gray" asChild>
-              <a href={`mailto:${PROFILE.email}`}>
-                <RiMailLine size={17} />
-                Enviar E-mail
-              </a>
-            </Button>
-            <Button size="3" variant="soft" color="gray" asChild>
-              <a
-                href={PROFILE.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <RiGithubFill size={17} />
-                GitHub
-              </a>
-            </Button>
-          </Flex>
-        </CtaContent>
-      </CardContainer>
-    </AppWrapper>
+        {/* CTA RECRUTADORES */}
+        <CtaSpotlight id="contato">
+          <StatusPill>
+            <span className="status-dot" aria-hidden="true" />
+            <span>Aberto a propostas · CLT ou PJ</span>
+          </StatusPill>
+
+          <CtaHeading>
+            Pronto para somar no seu time de{" "}
+            <GradientText>engenharia?</GradientText>
+          </CtaHeading>
+
+          <SectionLead style={{ maxWidth: 520 }}>
+            Estou disponível para oportunidades remotas ou híbridas (Campina
+            Grande, PB). Baixe meu currículo atualizado ou me chame direto.
+          </SectionLead>
+
+          <PillActions>
+            <PrimaryPill
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download={PROFILE.resumeFileName}
+            >
+              <RiDownloadLine size={17} />
+              Baixar Currículo (PDF)
+            </PrimaryPill>
+
+            <SecondaryPill type="button" onClick={handleCopyEmail}>
+              {copied ? <RiCheckLine size={17} /> : <RiMailLine size={17} />}
+              {copied ? "E-mail copiado!" : PROFILE.email}
+            </SecondaryPill>
+
+            <SecondaryLinkPill
+              href={PROFILE.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <RiLinkedinFill size={17} />
+              LinkedIn
+            </SecondaryLinkPill>
+          </PillActions>
+        </CtaSpotlight>
+      </ContentContainer>
+    </PageShell>
   );
 }

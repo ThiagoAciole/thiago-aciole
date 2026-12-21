@@ -1,29 +1,102 @@
+import { useState } from "react";
 import styled from "styled-components";
-import { Badge, Flex, Grid, Tabs, Text } from "@radix-ui/themes";
 
-const Terminal = styled.pre`
+const Stage = styled.div`
+  padding: 1.75rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgba(16, 185, 129, 0.16), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: var(--card-shadow);
+
+  @media (min-width: 768px) {
+    padding: 2.25rem;
+  }
+`;
+
+const TabRow = styled.div`
+  display: inline-flex;
+  align-self: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+`;
+
+const TabBtn = styled.button<{ $active: boolean }>`
+  height: 34px;
+  padding: 0 1.05rem;
+  border-radius: 999px;
+  border: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: ${({ $active }) => ($active ? "var(--pill-primary-bg)" : "transparent")};
+  color: ${({ $active }) => ($active ? "var(--pill-primary-text)" : "var(--ink-muted)")};
+  transition: all 0.18s ease;
+`;
+
+const DiffGrid = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 780px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+`;
+
+const TermWindow = styled.div`
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0b0b0e;
+  display: flex;
+  flex-direction: column;
+`;
+
+const TermBar = styled.div`
+  height: 34px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+`;
+
+const Dots = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+  }
+`;
+
+const Pre = styled.pre`
   margin: 0;
-  padding: 1rem 1.15rem;
-  border-radius: var(--radius-3);
-  background: #0d0d10;
+  padding: 1.05rem 1.15rem;
   color: #e4e4e7;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  line-height: 1.55;
+  line-height: 1.6;
   overflow-x: auto;
-  height: 100%;
-`;
-
-const PanelLabel = styled(Flex)`
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
 `;
 
 const SAMPLES = {
   shell: {
-    beforeTitle: "Saída bruta do comando",
-    beforeMeta: "exemplo ilustrativo",
+    beforeTitle: "Saída bruta",
+    beforeTag: "verbose",
     before: `$ npm test
 ✔ test 1 ok (12ms)
 ✔ test 2 ok (11ms)
@@ -31,8 +104,8 @@ const SAMPLES = {
 ✖ error: timeout on /api/sync
     at SyncProcessor.run (src/sync.ts:84:11)
 ... (190 linhas de teardown) ...`,
-    afterTitle: "Saída reduzida + recuperação",
-    afterMeta: "fail-open",
+    afterTitle: "Saída com EnxuToken",
+    afterTag: "fail-open",
     after: `$ enxutoken run "npm test"
 ✔ test 1 ok (12ms)
 [... 380 linhas semelhantes agrupadas ...]
@@ -43,8 +116,8 @@ const SAMPLES = {
 [enxutoken] original salvo · use: enxutoken expand a3f91c`,
   },
   json: {
-    beforeTitle: "Payload formatado com vazios",
-    beforeMeta: "pretty JSON",
+    beforeTitle: "Payload formatado",
+    beforeTag: "pretty JSON",
     before: `{
   "id": "ord_912",
   "status": "open",
@@ -54,12 +127,12 @@ const SAMPLES = {
   "total": 149.90
 }`,
     afterTitle: "Minificado (pruneJson opcional)",
-    afterMeta: "valores preservados",
+    afterTag: "valores intactos",
     after: `{"id":"ord_912","status":"open","total":149.9}`,
   },
   hook: {
-    beforeTitle: "Configuração em ~/.claude/settings.json",
-    beforeMeta: "PostToolUse",
+    beforeTitle: "~/.claude/settings.json",
+    beforeTag: "PostToolUse",
     before: `{
   "hooks": {
     "PostToolUse": [
@@ -77,57 +150,63 @@ const SAMPLES = {
   }
 }`,
     afterTitle: "Garantias do adaptador",
-    afterMeta: "src/adapters/claude-code.mjs",
+    afterTag: "src/adapters/claude-code.mjs",
     after: `• Preserva o contrato oficial PostToolUse.
-• Falha aberta: se não salvar o original,
+• Falha aberta: sem salvar original,
   mantém a resposta intacta.
 • Read (arquivos/imagens) preservado por padrão.
-• Recuperação completa via:
+• Recuperação integral via:
   node bin/enxutoken.mjs expand <id>`,
   },
 };
 
 export function EnxuTokenShowcase() {
+  const [tab, setTab] = useState<keyof typeof SAMPLES>("shell");
+  const sample = SAMPLES[tab];
+
   return (
-    <Tabs.Root defaultValue="shell">
-      <Tabs.List justify="center" style={{ marginBottom: "1.25rem" }}>
-        <Tabs.Trigger value="shell">Shell stdout</Tabs.Trigger>
-        <Tabs.Trigger value="json">JSON</Tabs.Trigger>
-        <Tabs.Trigger value="hook">Hook Claude Code</Tabs.Trigger>
-      </Tabs.List>
+    <Stage>
+      <TabRow role="tablist">
+        <TabBtn type="button" role="tab" aria-selected={tab === "shell"} $active={tab === "shell"} onClick={() => setTab("shell")}>
+          Shell stdout
+        </TabBtn>
+        <TabBtn type="button" role="tab" aria-selected={tab === "json"} $active={tab === "json"} onClick={() => setTab("json")}>
+          JSON
+        </TabBtn>
+        <TabBtn type="button" role="tab" aria-selected={tab === "hook"} $active={tab === "hook"} onClick={() => setTab("hook")}>
+          Hook Claude Code
+        </TabBtn>
+      </TabRow>
 
-      {(Object.keys(SAMPLES) as Array<keyof typeof SAMPLES>).map((key) => {
-        const sample = SAMPLES[key];
-        return (
-          <Tabs.Content key={key} value={key}>
-            <Grid columns={{ initial: "1", md: "2" }} gap="3">
-              <Flex direction="column">
-                <PanelLabel>
-                  <Text size="2" weight="bold" style={{ color: "var(--gray-12)" }}>
-                    {sample.beforeTitle}
-                  </Text>
-                  <Badge color="gray" variant="outline" size="1">
-                    {sample.beforeMeta}
-                  </Badge>
-                </PanelLabel>
-                <Terminal>{sample.before}</Terminal>
-              </Flex>
+      <DiffGrid>
+        <TermWindow>
+          <TermBar>
+            <Dots>
+              <span style={{ background: "#ef4444" }} />
+              <span style={{ background: "#f59e0b" }} />
+              <span style={{ background: "#10b981" }} />
+            </Dots>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", color: "#a1a1aa" }}>
+              {sample.beforeTitle} · {sample.beforeTag}
+            </span>
+          </TermBar>
+          <Pre>{sample.before}</Pre>
+        </TermWindow>
 
-              <Flex direction="column">
-                <PanelLabel>
-                  <Text size="2" weight="bold" style={{ color: "var(--gray-12)" }}>
-                    {sample.afterTitle}
-                  </Text>
-                  <Badge color="green" variant="soft" size="1">
-                    {sample.afterMeta}
-                  </Badge>
-                </PanelLabel>
-                <Terminal>{sample.after}</Terminal>
-              </Flex>
-            </Grid>
-          </Tabs.Content>
-        );
-      })}
-    </Tabs.Root>
+        <TermWindow style={{ borderColor: "rgba(16, 185, 129, 0.3)" }}>
+          <TermBar>
+            <Dots>
+              <span style={{ background: "#ef4444" }} />
+              <span style={{ background: "#f59e0b" }} />
+              <span style={{ background: "#10b981" }} />
+            </Dots>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", color: "#34d399" }}>
+              {sample.afterTitle} · {sample.afterTag}
+            </span>
+          </TermBar>
+          <Pre>{sample.after}</Pre>
+        </TermWindow>
+      </DiffGrid>
+    </Stage>
   );
 }

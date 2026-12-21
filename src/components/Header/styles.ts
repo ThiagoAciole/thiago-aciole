@@ -1,66 +1,117 @@
 import styled from "styled-components";
-import { Button } from "@radix-ui/themes";
 
-export const HeaderWrapper = styled.header`
+export const HeaderOuter = styled.header`
   position: sticky;
   top: 0;
-  z-index: 40;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  z-index: 50;
+  width: 100%;
+  height: 68px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--header-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+`;
+
+export const HeaderInner = styled.div`
+  max-width: 1080px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
   align-items: center;
-  padding: 0.85rem 1.25rem;
-  border-bottom: 1px solid var(--gray-6);
-  background-color: color-mix(in srgb, var(--color-background) 85%, transparent);
-  backdrop-filter: blur(12px);
-  gap: 0.75rem;
+  justify-content: space-between;
+  gap: 1rem;
 
   @media (min-width: 768px) {
-    padding: 0.9rem 2rem;
+    padding: 0 1.75rem;
   }
 `;
 
-export const LeftSlot = styled.div`
+export const LeftGroup = styled.div`
   display: flex;
   align-items: center;
   gap: 1rem;
-  justify-self: start;
+  min-width: 0;
 `;
 
-export const NavLinks = styled.nav`
+export const LogoLink = styled.span`
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+`;
+
+export const CenterNav = styled.nav`
   display: none;
   align-items: center;
-  gap: 1rem;
+  gap: 0.35rem;
 
   @media (min-width: 768px) {
     display: flex;
   }
 `;
 
-export const NavLinkItem = styled.a`
+export const NavAnchor = styled.a`
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--gray-11);
-  transition: color 0.15s ease;
+  color: var(--ink-muted);
+  transition: color 0.18s ease, background-color 0.18s ease;
 
   &:hover {
-    color: var(--gray-12);
+    color: var(--ink);
+    background: var(--surface-hover);
   }
 `;
 
-export const LogoLink = styled.span`
+export const BackPill = styled.span`
   display: inline-flex;
   align-items: center;
-  justify-self: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+
+  &:hover {
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+    background: var(--surface-hover);
+  }
 `;
 
-export const RightSlot = styled.div`
+export const RightGroup = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  justify-self: end;
+  gap: 0.55rem;
+  flex-shrink: 0;
 `;
 
-export const ResumeLabel = styled.span`
+export const ResumePill = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+
+  &:hover {
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+`;
+
+export const ResumeText = styled.span`
   display: none;
 
   @media (min-width: 480px) {
@@ -68,8 +119,21 @@ export const ResumeLabel = styled.span`
   }
 `;
 
-export const ThemeButton = styled(Button)`
-  cursor: pointer;
-  color: var(--gray-12);
-  padding: 0.5rem;
+export const ThemeToggle = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink-muted);
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+
+  &:hover {
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+    background: var(--surface-hover);
+  }
 `;
