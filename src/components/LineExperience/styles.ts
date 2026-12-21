@@ -2,39 +2,50 @@ import styled from "styled-components";
 import { Avatar, Flex, Text } from "@radix-ui/themes";
 
 export const ExperienceWrapper = styled(Flex)`
-  gap: 1rem;
-  align-items: center;
+  align-items: flex-start;
+  gap: 0.875rem;
+  width: 100%;
 `;
 
 export const CompanyAvatar = styled(Avatar)`
-  align-self: center;
+  flex-shrink: 0;
+  margin-top: 2px;
 `;
 
 export const InfoWrapper = styled(Flex)`
   flex-direction: column;
-  gap: 0.25rem;
-  flex: 1;
+  width: 100%;
+  gap: 0.2rem;
 `;
 
 export const HeaderWrapper = styled(Flex)`
-  align-items: center;
   justify-content: space-between;
+  align-items: baseline;
   width: 100%;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 `;
 
 export const CompanyName = styled(Text)`
-  font-weight: bold;
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--gray-12);
 `;
 
 export const DateText = styled(Text)`
-  color: gray;
   font-size: 0.75rem;
-  white-space: nowrap;
-  font-style: italic;
+  color: var(--gray-11);
+  font-family: var(--font-mono);
 `;
 
 export const JobText = styled(Text)`
-  color: gray;
   font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-12);
+`;
+
+export const SummaryText = styled(Text)`
+  font-size: 0.8125rem;
+  color: var(--gray-11);
+  line-height: 1.5;
 `;

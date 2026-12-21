@@ -1,11 +1,12 @@
 import {
-  ExperienceWrapper,
   CompanyAvatar,
-  InfoWrapper,
-  HeaderWrapper,
   CompanyName,
   DateText,
+  ExperienceWrapper,
+  HeaderWrapper,
+  InfoWrapper,
   JobText,
+  SummaryText,
 } from "./styles";
 
 interface LineExperienceProps {
@@ -13,13 +14,20 @@ interface LineExperienceProps {
   company: string;
   icon: string;
   date: string;
+  summary?: string;
 }
 
-export const LineExperience = ({ job, icon, company, date }: LineExperienceProps) => {
+export const LineExperience = ({
+  job,
+  icon,
+  company,
+  date,
+  summary,
+}: LineExperienceProps) => {
   return (
     <ExperienceWrapper>
       <CompanyAvatar
-        size="4"
+        size="3"
         src={icon}
         alt={company}
         radius="full"
@@ -29,10 +37,11 @@ export const LineExperience = ({ job, icon, company, date }: LineExperienceProps
       <InfoWrapper>
         <HeaderWrapper>
           <CompanyName as="div">{company}</CompanyName>
-          <DateText as="div"> {date} </DateText>
+          <DateText as="div">{date}</DateText>
         </HeaderWrapper>
 
         <JobText as="div">{job}</JobText>
+        {summary && <SummaryText as="div">{summary}</SummaryText>}
       </InfoWrapper>
     </ExperienceWrapper>
   );

@@ -1,12 +1,13 @@
-import { StyledAvatar, AvatarWrapper } from "./styles";
+import { PROFILE } from "../../data/profile";
+import { AvatarWrapper, StyledAvatar } from "./styles";
 
 export const AvatarProfiler = () => {
   return (
     <AvatarWrapper>
       <StyledAvatar
         size="9"
-        src="https://avatars.githubusercontent.com/u/64097786?v=4"
-        alt="Thiago Aciole"
+        src={PROFILE.avatar}
+        alt={PROFILE.name}
         radius="full"
         fallback="T"
       />
