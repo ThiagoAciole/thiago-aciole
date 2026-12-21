@@ -131,7 +131,16 @@ export function HomePage() {
       <HeroBackdrop id="inicio">
         <HeroInner>
           <AvatarHalo>
-            <img src={PROFILE.avatar} alt={PROFILE.name} />
+            <img
+              src={PROFILE.avatar}
+              alt={PROFILE.name}
+              onError={(event) => {
+                const img = event.currentTarget;
+                if (!img.src.endsWith("/profiler.png")) {
+                  img.src = "/profiler.png";
+                }
+              }}
+            />
           </AvatarHalo>
 
           <HeroTitle>{PROFILE.name}</HeroTitle>

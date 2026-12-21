@@ -17,7 +17,7 @@ export const PROFILE = {
   phone: "(83) 99177-1192",
   resumeUrl: "/Thiago_Aciole_Curriculo.pdf",
   resumeFileName: "Thiago_Aciole_Curriculo.pdf",
-  avatar: "/profiler.png",
+  avatar: "https://avatars.githubusercontent.com/u/64097786?v=4",
   social: {
     linkedin: "https://www.linkedin.com/in/thiago-aciole/",
     github: "https://github.com/ThiagoAciole",
