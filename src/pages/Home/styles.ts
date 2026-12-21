@@ -310,11 +310,10 @@ export const HeroStripTech = styled.ul`
 
   @container hero (max-width: 960px) {
     ${HERO_STRIP_CARD}
-    display: grid;
-    grid-template-columns: repeat(3, auto);
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    justify-items: start;
-    gap: 0.9rem 2.25rem;
+    gap: 0.9rem 2rem;
     padding: 1rem 1.1rem;
 
     li {
@@ -324,7 +323,7 @@ export const HeroStripTech = styled.ul`
 
     @container hero (max-width: 560px) {
       justify-content: space-between;
-      gap: 0.9rem 0.6rem;
+      gap: 0.85rem 0.6rem;
 
       li {
         font-size: 0.82rem;
@@ -476,9 +475,6 @@ export const ProjectsGrid = styled.div`
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
 `;
 
 export const ProjectCardArticle = styled.article<{ $accent: string }>`

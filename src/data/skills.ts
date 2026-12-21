@@ -25,8 +25,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
+    id: "backend",
+    title: "Backend & Full-Stack",
+    description:
+      "APIs REST bem contratadas, persistência relacional e produtos desenvolvidos de ponta a ponta.",
+    skills: [
+      "Node.js",
+      "Fastify / Express",
+      "PostgreSQL",
+      "Drizzle / SQLite",
+      "REST APIs",
+      "Contratos de API",
+    ],
+  },
+  {
     id: "design",
-    title: "Design Systems & UX",
+    title: "Design Systems",
     description:
       "Base prática em Product Design aplicada na construção de bibliotecas consistentes e acessíveis.",
     skills: [
@@ -38,6 +52,36 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Tokens de Tema",
       "Acessibilidade",
       "Prototipação",
+    ],
+  },
+  {
+    id: "ai",
+    title: "Inteligência Artificial",
+    description:
+      "Agentes, skills e ferramentas de IA aplicadas à produtividade do time e à engenharia de software.",
+    skills: [
+      "Claude Code",
+      "MCP",
+      "Agentes de código",
+      "Skills & prompts",
+      "Gemini CLI",
+      "Codex",
+      "OpenCode",
+      "Automação com IA",
+    ],
+  },
+  {
+    id: "quality",
+    title: "Qualidade & DevOps",
+    description:
+      "Testes automatizados, revisão de código e containers para entregas confiáveis.",
+    skills: [
+      "Jest & Vitest",
+      "Testing Library",
+      "Cypress",
+      "Code Review",
+      "Docker",
+      "Git / GitLab",
     ],
   },
   {
@@ -54,23 +98,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Tauri / Rust",
       "Linux & GTK4",
       "GNOME Shell",
-    ],
-  },
-  {
-    id: "backend",
-    title: "Backend, Qualidade & Infra",
-    description:
-      "APIs REST bem contratadas, persistência relacional, testes automatizados e containers.",
-    skills: [
-      "Node.js",
-      "Fastify / Express",
-      "PostgreSQL",
-      "Drizzle / SQLite",
-      "Jest & Vitest",
-      "Testing Library",
-      "Cypress",
-      "Docker",
-      "Git / GitLab",
     ],
   },
 ];

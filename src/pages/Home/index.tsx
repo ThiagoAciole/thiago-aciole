@@ -11,6 +11,7 @@ import {
   RiMailLine,
   RiPaletteLine,
   RiServerLine,
+  RiShieldCheckLine,
   RiSmartphoneLine,
   RiSparklingLine,
   RiStackLine,
@@ -99,9 +100,11 @@ const HERO_STACK: HeroTech[] = [
 
 const SKILL_ICONS: Record<string, typeof RiLayoutMasonryLine> = {
   frontend: RiCodeBoxLine,
-  design: RiPaletteLine,
-  mobile: RiSmartphoneLine,
   backend: RiServerLine,
+  design: RiPaletteLine,
+  ai: RiSparklingLine,
+  quality: RiShieldCheckLine,
+  mobile: RiSmartphoneLine,
 };
 
 export function HomePage() {
@@ -206,8 +209,8 @@ export function HomePage() {
               <div>
                 <strong>{IFOOD_META.company}</strong>
                 <p>
-                  Quase 5 anos de trajetória profissional ·{" "}
-                  <span style={{ whiteSpace: "nowrap" }}>2021–2026</span>
+                  4 anos e 9 meses de trajetória profissional ·{" "}
+                  <span style={{ whiteSpace: "nowrap" }}>2022–2026</span>
                 </p>
               </div>
             </HeroStripCompany>

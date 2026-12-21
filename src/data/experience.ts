@@ -10,7 +10,7 @@ export interface ExperienceRole {
 
 export const IFOOD_META = {
   company: "iFood",
-  period: "dez/2021 – nov/2026 · ~5 anos",
+  period: "Fev/2022 — Nov/2026 · 4 anos e 9 meses",
   location: "Remoto",
   icon: "https://t.ctcdn.com.br/0th0X8ke689lXvUHR-b5z7zM1cw=/i489933.jpeg",
 };
