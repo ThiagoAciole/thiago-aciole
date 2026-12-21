@@ -40,35 +40,45 @@ export const StatusPill = styled.div`
 
 export const AvatarHalo = styled.div`
   position: relative;
-  padding: 3px;
+  padding: 4px;
   border-radius: 999px;
-  background: var(--gradient-accent);
-  box-shadow: 0 0 60px -12px rgba(154, 51, 255, 0.45);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.65);
 
   img {
-    width: 112px;
-    height: 112px;
+    width: 148px;
+    height: 148px;
     border-radius: 999px;
     object-fit: cover;
-    border: 3px solid var(--canvas);
+    display: block;
+
+    @media (min-width: 768px) {
+      width: 172px;
+      height: 172px;
+    }
   }
 `;
 
 export const HeroTitle = styled.h1`
   margin: 0;
-  font-size: clamp(2.15rem, 5.2vw, 3.5rem);
+  font-size: clamp(2rem, 4.4vw, 2.9rem);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   color: var(--ink);
   max-width: 740px;
 `;
 
+export const HeroRole = styled.p`
+  margin: -0.9rem 0 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-weight: 600;
+  color: var(--ink-muted);
+`;
+
 export const GradientText = styled.span`
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--ink);
 `;
 
 export const HeroSubtitle = styled.p`
@@ -234,11 +244,8 @@ export const SectionHeader = styled.div`
 `;
 
 export const Eyebrow = styled.span`
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--ink-subtle);
 `;
 
@@ -574,25 +581,24 @@ export const EducationBar = styled.div`
 
 export const CtaSpotlight = styled.section`
   width: 100%;
-  padding: 3.5rem 1.75rem;
-  border-radius: 26px;
+  padding: 3rem 1.75rem;
+  border-radius: 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-  background: var(--cta-glow), var(--surface);
-  border: 1px solid var(--hairline-strong);
-  box-shadow: inset 0 1px 0 var(--inner-sheen), var(--card-shadow);
+  gap: 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
   scroll-margin-top: 84px;
 `;
 
 export const CtaHeading = styled.h2`
   margin: 0;
-  max-width: 620px;
-  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  max-width: 560px;
+  font-size: clamp(1.5rem, 3vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
   color: var(--ink);
 `;

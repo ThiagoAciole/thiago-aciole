@@ -24,21 +24,15 @@
   --gradient-accent: linear-gradient(135deg, #ff8660 0%, #9a33ff 100%);
   --gradient-accent-soft: linear-gradient(
     135deg,
-    rgba(255, 134, 96, 0.14) 0%,
-    rgba(154, 51, 255, 0.14) 100%
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.01) 100%
   );
   --hero-glow: radial-gradient(
-    60% 55% at 50% 0%,
-    rgba(154, 51, 255, 0.15) 0%,
-    rgba(255, 134, 96, 0.07) 45%,
+    60% 45% at 50% 0%,
+    rgba(255, 255, 255, 0.045) 0%,
     transparent 100%
   );
-  --cta-glow: radial-gradient(
-    80% 120% at 50% 0%,
-    rgba(154, 51, 255, 0.14) 0%,
-    rgba(255, 134, 96, 0.07) 50%,
-    transparent 100%
-  );
+  --cta-glow: none;
 
   --pill-primary-bg: #ffffff;
   --pill-primary-text: #111114;
@@ -71,21 +65,15 @@
   --gradient-accent: linear-gradient(135deg, #ea580c 0%, #7c3aed 100%);
   --gradient-accent-soft: linear-gradient(
     135deg,
-    rgba(234, 88, 12, 0.09) 0%,
-    rgba(124, 58, 237, 0.09) 100%
+    rgba(9, 9, 11, 0.025) 0%,
+    rgba(9, 9, 11, 0.01) 100%
   );
   --hero-glow: radial-gradient(
-    60% 55% at 50% 0%,
-    rgba(124, 58, 237, 0.08) 0%,
-    rgba(234, 88, 12, 0.045) 45%,
+    60% 45% at 50% 0%,
+    rgba(9, 9, 11, 0.035) 0%,
     transparent 100%
   );
-  --cta-glow: radial-gradient(
-    80% 120% at 50% 0%,
-    rgba(124, 58, 237, 0.08) 0%,
-    rgba(234, 88, 12, 0.04) 50%,
-    transparent 100%
-  );
+  --cta-glow: none;
 
   --pill-primary-bg: #09090b;
   --pill-primary-text: #ffffff;

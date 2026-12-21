@@ -9,7 +9,7 @@ export const DetailHero = styled.section<{ $accent: string }>`
   padding: 3.25rem 1.25rem 2.75rem;
   background: radial-gradient(
     55% 65% at 50% 0%,
-    ${({ $accent }) => $accent}22 0%,
+    ${({ $accent }) => $accent}18 0%,
     transparent 72%
   );
 
@@ -314,10 +314,10 @@ export const NavCard = styled.div<{ $align?: "start" | "end" }>`
 `;
 
 export const CtaStrip = styled.div`
-  padding: 2.5rem 1.75rem;
-  border-radius: 24px;
-  background: var(--cta-glow), var(--surface);
-  border: 1px solid var(--hairline-strong);
+  padding: 2.25rem 1.75rem;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -326,8 +326,8 @@ export const CtaStrip = styled.div`
 
   h2 {
     margin: 0;
-    font-size: clamp(1.35rem, 2.8vw, 1.8rem);
-    font-weight: 800;
+    font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+    font-weight: 700;
     color: var(--ink);
   }
 `;

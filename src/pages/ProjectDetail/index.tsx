@@ -150,7 +150,7 @@ export function ProjectDetailPage() {
           </MetricsStrip>
 
           <CalloutBar $accent={project.accent}>
-            <strong>Conexão com minha trajetória & por que este projeto importa</strong>
+            <strong>Relação com minha experiência</strong>
             <p>
               <InlineFormattedText text={project.connectionToExperience} />
             </p>
@@ -195,12 +195,9 @@ export function ProjectDetailPage() {
 
         {/* Highlights */}
         <section style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-          <div>
-            <Eyebrow>Engenharia</Eyebrow>
-            <h2 style={{ margin: "0.35rem 0 0", fontSize: "1.55rem", fontWeight: 800, color: "var(--ink)" }}>
-              Destaques técnicos
-            </h2>
-          </div>
+          <h2 style={{ margin: 0, fontSize: "1.5rem", fontWeight: 700, color: "var(--ink)" }}>
+            Destaques técnicos
+          </h2>
 
           <HighlightsGrid>
             {project.highlights.map((item, idx) => (
@@ -217,7 +214,9 @@ export function ProjectDetailPage() {
 
         {/* Stack */}
         <section style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
-          <Eyebrow>Stack utilizada</Eyebrow>
+          <h2 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 700, color: "var(--ink)" }}>
+            Stack utilizada
+          </h2>
           <StackRow>
             {project.stack.map((tech) => (
               <StackPill key={tech}>{tech}</StackPill>
@@ -248,9 +247,9 @@ export function ProjectDetailPage() {
           </Link>
         </NavGrid>
 
-        {/* CTA */}
+        {/* Contact */}
         <CtaStrip>
-          <h2>Curtiu o {project.title}? Vamos conversar.</h2>
+          <h2>Quer saber mais sobre o projeto ou meu trabalho?</h2>
           <ActionRow style={{ justifyContent: "center" }}>
             <PrimaryPill
               href={PROFILE.resumeUrl}

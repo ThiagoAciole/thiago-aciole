@@ -41,17 +41,13 @@ import {
   Eyebrow,
   FilterPill,
   FilterRow,
-  GradientText,
   HeroBackdrop,
   HeroInner,
+  HeroRole,
   HeroSubtitle,
   HeroTitle,
   IconCircle,
   IconMedallion,
-  MetricItem,
-  MetricLabel,
-  MetricsBar,
-  MetricValue,
   PageShell,
   PillActions,
   PrimaryPill,
@@ -144,12 +140,15 @@ export function HomePage() {
             <img src={PROFILE.avatar} alt={PROFILE.name} />
           </AvatarHalo>
 
-          <HeroTitle>
-            Construo interfaces e produtos que{" "}
-            <GradientText>escalam de verdade.</GradientText>
-          </HeroTitle>
+          <HeroTitle>{PROFILE.name}</HeroTitle>
+          <HeroRole>Engenheiro de Software Frontend</HeroRole>
 
-          <HeroSubtitle>{PROFILE.summary}</HeroSubtitle>
+          <HeroSubtitle style={{ maxWidth: 600 }}>
+            Quase 5 anos de experiência no iFood, começando em Product Design
+            até Engenharia Frontend (i10). Trabalho com React, TypeScript e
+            Design Systems, além de projetos pessoais em Android (Kotlin/C++),
+            desktop Linux e ferramentas para IA.
+          </HeroSubtitle>
 
           <PillActions>
             <PrimaryPill
@@ -187,22 +186,13 @@ export function HomePage() {
               <RiGithubFill size={20} />
             </IconCircle>
           </PillActions>
-
-          <MetricsBar>
-            {PROFILE.highlights.map((item) => (
-              <MetricItem key={item.value}>
-                <MetricValue>{item.value}</MetricValue>
-                <MetricLabel>{item.label}</MetricLabel>
-              </MetricItem>
-            ))}
-          </MetricsBar>
         </HeroInner>
       </HeroBackdrop>
 
       <ContentContainer>
-        {/* EXPERIÊNCIA COM */}
+        {/* TECNOLOGIAS */}
         <SectionBlock aria-label="Tecnologias principais">
-          <Eyebrow>Experiência com</Eyebrow>
+          <Eyebrow>Tecnologias</Eyebrow>
           <TechStrip>
             {TECH_LOGOS.map((tech) => (
               <TechItem key={tech.name} title={tech.name}>
@@ -216,12 +206,9 @@ export function HomePage() {
         {/* PROJETOS */}
         <SectionBlock id="projetos">
           <SectionHeader>
-            <Eyebrow>Portfólio selecionado</Eyebrow>
-            <SectionTitle>Projetos em Destaque</SectionTitle>
+            <SectionTitle>Projetos</SectionTitle>
             <SectionLead>
-              Cada projeto possui uma página própria de apresentação detalhando
-              decisões de arquitetura, interface e o que agrega para times de
-              engenharia.
+              Alguns projetos pessoais e estudos técnicos com página dedicada.
             </SectionLead>
           </SectionHeader>
 
@@ -297,12 +284,10 @@ export function HomePage() {
         {/* EXPERIÊNCIA NO IFOOD */}
         <SectionBlock id="experiencia">
           <SectionHeader>
-            <Eyebrow>Trajetória</Eyebrow>
-            <SectionTitle>Experiência no iFood</SectionTitle>
+            <SectionTitle>Experiência</SectionTitle>
             <SectionLead>
-              Quase 5 anos construindo produtos para parceiros e operações de
-              varejo alimentar — começando em Product Design até Frontend
-              Engineer (i10).
+              Trajetória de quase 5 anos no iFood, de Product Design até
+              Engenharia Frontend (i10).
             </SectionLead>
           </SectionHeader>
 
@@ -355,12 +340,7 @@ export function HomePage() {
         {/* STACK */}
         <SectionBlock id="stack">
           <SectionHeader>
-            <Eyebrow>Competências</Eyebrow>
-            <SectionTitle>Stack Técnica</SectionTitle>
-            <SectionLead>
-              Ferramentas que uso no dia a dia para tirar produtos do Figma e
-              entregar em produção com qualidade.
-            </SectionLead>
+            <SectionTitle>Stack</SectionTitle>
           </SectionHeader>
 
           <BentoGrid>
@@ -386,21 +366,13 @@ export function HomePage() {
           </BentoGrid>
         </SectionBlock>
 
-        {/* CTA RECRUTADORES */}
+        {/* CONTATO */}
         <CtaSpotlight id="contato">
-          <StatusPill>
-            <span className="status-dot" aria-hidden="true" />
-            <span>Aberto a propostas · CLT ou PJ</span>
-          </StatusPill>
-
-          <CtaHeading>
-            Pronto para somar no seu time de{" "}
-            <GradientText>engenharia?</GradientText>
-          </CtaHeading>
+          <CtaHeading>Contato</CtaHeading>
 
           <SectionLead style={{ maxWidth: 520 }}>
-            Estou disponível para oportunidades remotas ou híbridas (Campina
-            Grande, PB). Baixe meu currículo atualizado ou me chame direto.
+            Aberto a novas oportunidades em Engenharia Frontend e Full-Stack —
+            remoto ou híbrido em Campina Grande, PB.
           </SectionLead>
 
           <PillActions>
@@ -426,6 +398,15 @@ export function HomePage() {
             >
               <RiLinkedinFill size={17} />
               LinkedIn
+            </SecondaryLinkPill>
+
+            <SecondaryLinkPill
+              href={PROFILE.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <RiGithubFill size={17} />
+              GitHub
             </SecondaryLinkPill>
           </PillActions>
         </CtaSpotlight>
