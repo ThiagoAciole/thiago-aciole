@@ -11,14 +11,11 @@ import {
   RiMailLine,
   RiPaletteLine,
   RiServerLine,
-  RiShieldCheckLine,
   RiSmartphoneLine,
-  RiSwapLine,
-  RiStore2Line,
 } from "@remixicon/react";
 import { Link } from "react-router-dom";
 import { ProjectCardPreview } from "../../components/ProjectCardPreview";
-import { EDUCATION, EXPERIENCES, IFOOD_IMPACT } from "../../data/experience";
+import { EDUCATION, EXPERIENCES, IFOOD_META } from "../../data/experience";
 import { PROFILE } from "../../data/profile";
 import {
   PROJECT_FILTERS,
@@ -34,10 +31,13 @@ import {
   BentoTitle,
   CaseLink,
   CompanyLogo,
+  CompanyMeta,
   ContentContainer,
   CtaHeading,
   CtaSpotlight,
   EducationBar,
+  ExperienceCard,
+  ExperienceHeader,
   Eyebrow,
   FilterPill,
   FilterRow,
@@ -69,15 +69,15 @@ import {
   TagRow,
   TechItem,
   TechStrip,
-  Timeline,
   TimelineDate,
+  TimelineDot,
   TimelineHeader,
+  TimelineHighlights,
   TimelineRole,
-  TimelineRow,
+  TimelineRoleItem,
   TimelineSummary,
+  TimelineTrack,
 } from "./styles";
-
-const IFOOD_ICON = "https://t.ctcdn.com.br/0th0X8ke689lXvUHR-b5z7zM1cw=/i489933.jpeg";
 
 const TECH_LOGOS = [
   { name: "React", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
@@ -94,7 +94,6 @@ const TECH_LOGOS = [
   { name: "Linux", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" },
 ];
 
-const IMPACT_ICONS = [RiStore2Line, RiSwapLine, RiSmartphoneLine, RiShieldCheckLine];
 const SKILL_ICONS: Record<string, typeof RiLayoutMasonryLine> = {
   frontend: RiCodeBoxLine,
   design: RiPaletteLine,
@@ -294,37 +293,48 @@ export function HomePage() {
             </SectionLead>
           </SectionHeader>
 
-          <Timeline>
-            {EXPERIENCES.map((exp) => (
-              <TimelineRow key={exp.title}>
-                <CompanyLogo src={IFOOD_ICON} alt={exp.company} loading="lazy" />
-                <div>
+          <ExperienceCard>
+            <ExperienceHeader>
+              <CompanyLogo src={IFOOD_META.icon} alt={IFOOD_META.company} loading="lazy" />
+              <CompanyMeta>
+                <h3>{IFOOD_META.company}</h3>
+                <span>
+                  {IFOOD_META.period} · {IFOOD_META.location}
+                </span>
+              </CompanyMeta>
+            </ExperienceHeader>
+
+            <TimelineTrack>
+              {EXPERIENCES.map((exp, idx) => (
+                <TimelineRoleItem key={exp.title}>
+                  <TimelineDot $current={idx === 0} aria-hidden="true" />
                   <TimelineHeader>
                     <TimelineRole>{exp.title}</TimelineRole>
                     <TimelineDate>{exp.period}</TimelineDate>
                   </TimelineHeader>
                   <TimelineSummary>{exp.summary}</TimelineSummary>
-                </div>
-              </TimelineRow>
-            ))}
-          </Timeline>
 
-          <BentoGrid>
-            {IFOOD_IMPACT.map((item, idx) => {
-              const Icon = IMPACT_ICONS[idx % IMPACT_ICONS.length];
-              return (
-                <BentoCard key={item.title}>
-                  <IconMedallion>
-                    <Icon size={19} />
-                  </IconMedallion>
-                  <BentoTitle>{item.title}</BentoTitle>
-                  <BentoText>{item.description}</BentoText>
-                </BentoCard>
-              );
-            })}
-          </BentoGrid>
+                  {exp.highlights.length > 0 && (
+                    <TimelineHighlights>
+                      {exp.highlights.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </TimelineHighlights>
+                  )}
 
-          <EducationBar>
+                  {exp.tags && exp.tags.length > 0 && (
+                    <TagRow>
+                      {exp.tags.map((tag) => (
+                        <StackTag key={tag}>{tag}</StackTag>
+                      ))}
+                    </TagRow>
+                  )}
+                </TimelineRoleItem>
+              ))}
+            </TimelineTrack>
+          </ExperienceCard>
+
+          <EducationBar style={{ maxWidth: 880 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <RiGraduationCapLine size={20} style={{ color: "var(--ink-muted)" }} />
               <div>

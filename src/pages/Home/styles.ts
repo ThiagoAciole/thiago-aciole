@@ -424,31 +424,92 @@ export const CaseLink = styled.span`
   }
 `;
 
-export const Timeline = styled.div`
+export const ExperienceCard = styled.div`
   width: 100%;
-  max-width: 860px;
-  display: flex;
-  flex-direction: column;
-`;
+  max-width: 880px;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 var(--inner-sheen);
 
-export const TimelineRow = styled.div`
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 1rem;
-  padding: 1.35rem 0;
-  border-bottom: 1px solid var(--hairline);
-
-  &:first-child {
-    border-top: 1px solid var(--hairline);
+  @media (min-width: 768px) {
+    padding: 2rem;
   }
 `;
 
+export const ExperienceHeader = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+`;
+
 export const CompanyLogo = styled.img`
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   object-fit: cover;
   border: 1px solid var(--hairline);
+  flex-shrink: 0;
+`;
+
+export const CompanyMeta = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+
+  h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  span {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+`;
+
+export const TimelineTrack = styled.div`
+  position: relative;
+  margin-top: 1.5rem;
+  margin-left: 23px;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--hairline-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+
+  @media (max-width: 520px) {
+    margin-left: 8px;
+    padding-left: 1.35rem;
+  }
+`;
+
+export const TimelineRoleItem = styled.div`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+`;
+
+export const TimelineDot = styled.span<{ $current?: boolean }>`
+  position: absolute;
+  left: calc(-1.75rem - 5px);
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: ${({ $current }) => ($current ? "var(--ink)" : "var(--surface)")};
+  border: 2px solid
+    ${({ $current }) => ($current ? "var(--ink)" : "var(--hairline-strong)")};
+
+  @media (max-width: 520px) {
+    left: calc(-1.35rem - 5px);
+  }
 `;
 
 export const TimelineHeader = styled.div`
@@ -456,12 +517,12 @@ export const TimelineHeader = styled.div`
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.35rem 1rem;
+  gap: 0.25rem 1rem;
 `;
 
-export const TimelineRole = styled.h3`
+export const TimelineRole = styled.h4`
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--ink);
 `;
@@ -473,10 +534,20 @@ export const TimelineDate = styled.span`
 `;
 
 export const TimelineSummary = styled.p`
-  margin: 0.35rem 0 0;
+  margin: 0;
   font-size: 0.9rem;
   color: var(--ink-muted);
   line-height: 1.58;
+`;
+
+export const TimelineHighlights = styled.ul`
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
 `;
 
 export const BentoGrid = styled.div`

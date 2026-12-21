@@ -4,7 +4,16 @@ export interface ExperienceRole {
   period: string;
   type: "eng" | "design";
   summary: string;
+  highlights: string[];
+  tags?: string[];
 }
+
+export const IFOOD_META = {
+  company: "iFood",
+  period: "dez/2021 – nov/2026 · ~5 anos",
+  location: "Remoto",
+  icon: "https://t.ctcdn.com.br/0th0X8ke689lXvUHR-b5z7zM1cw=/i489933.jpeg",
+};
 
 export const EXPERIENCES: ExperienceRole[] = [
   {
@@ -13,7 +22,17 @@ export const EXPERIENCES: ExperienceRole[] = [
     period: "jun/2025 – nov/2026",
     type: "eng",
     summary:
-      "Evolução de fluxos críticos de varejo alimentar, arquitetura de componentes reutilizáveis, revisões técnicas e colaboração direta com produto e backend.",
+      "Evolução de fluxos críticos de varejo alimentar, arquitetura de componentes reutilizáveis e colaboração direta com produto e backend.",
+    highlights: [
+      "Atuação no App Separador (Groceries) em fluxos de separação de pedidos e leitura de códigos de barras usados na operação de lojas.",
+      "Cultura de qualidade com 235 merge requests e 204 code reviews aprovados no GitLab (2022–2026), além de testes com Jest, Vitest, Testing Library e Cypress.",
+    ],
+    tags: [
+      "App Separador (Groceries)",
+      "Design Systems",
+      "235 MRs · 204 reviews",
+      "React & TypeScript",
+    ],
   },
   {
     title: "Software Engineer Frontend (i9)",
@@ -21,7 +40,17 @@ export const EXPERIENCES: ExperienceRole[] = [
     period: "dez/2023 – jun/2025",
     type: "eng",
     summary:
-      "Migração de telas legadas de AngularJS para React + TypeScript, integração com APIs REST, cobertura de testes automatizados e manutenção do catálogo.",
+      "Modernização de interfaces legadas e evolução de ferramentas internas de backoffice para parceiros.",
+    highlights: [
+      "Migração incremental de AngularJS para React + TypeScript, elevando consistência visual e manutenibilidade.",
+      "Evolução do Portal do Parceiro e da Extranet de Catálogo com integração de APIs REST e cobertura de testes automatizados.",
+    ],
+    tags: [
+      "AngularJS → React",
+      "Portal do Parceiro",
+      "Extranet de Catálogo",
+      "APIs REST",
+    ],
   },
   {
     title: "Software Engineer Intern",
@@ -29,7 +58,9 @@ export const EXPERIENCES: ExperienceRole[] = [
     period: "out/2022 – dez/2023",
     type: "eng",
     summary:
-      "Transição da área de design para engenharia frontend, atuando em correções, novas telas e padronização de interfaces no Portal do Parceiro.",
+      "Transição de Product Design para Engenharia Frontend, atuando em novas telas, correções e padronização de componentes no Portal do Parceiro.",
+    highlights: [],
+    tags: ["Portal do Parceiro", "React", "TypeScript"],
   },
   {
     title: "Product Design Intern",
@@ -38,34 +69,8 @@ export const EXPERIENCES: ExperienceRole[] = [
     type: "design",
     summary:
       "Design de interfaces, prototipação no Figma e colaboração multidisciplinar na experiência de parceiros dentro do Portal do Parceiro.",
-  },
-];
-
-export interface ImpactPoint {
-  title: string;
-  description: string;
-}
-
-export const IFOOD_IMPACT: ImpactPoint[] = [
-  {
-    title: "Portal do Parceiro & Extranet de Catálogo",
-    description:
-      "Desenvolvimento e evolução de interfaces web e ferramentas internas de backoffice para operação de varejo alimentar em grande escala.",
-  },
-  {
-    title: "Migração AngularJS → React + TypeScript",
-    description:
-      "Modernização incremental de fluxos legados, criação de componentes reutilizáveis e elevação da consistência visual e técnica.",
-  },
-  {
-    title: "App Separador (Groceries)",
-    description:
-      "Atuação em fluxos de separação de pedidos e leitura de códigos de barras usados diretamente na operação física de lojas.",
-  },
-  {
-    title: "Qualidade & Code Review",
-    description:
-      "235 merge requests e 204 aprovações registradas no GitLab entre 2022 e junho de 2026, com testes em Jest, Vitest, Testing Library e Cypress.",
+    highlights: [],
+    tags: ["Figma", "Product Design", "UX / UI"],
   },
 ];
 
