@@ -12,8 +12,10 @@ import {
   RiPaletteLine,
   RiServerLine,
   RiSmartphoneLine,
+  RiSparklingLine,
+  RiStackLine,
 } from "@remixicon/react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ProjectCardPreview } from "../../components/ProjectCardPreview";
 import { EDUCATION, EXPERIENCES, IFOOD_META } from "../../data/experience";
 import { PROFILE } from "../../data/profile";
@@ -29,7 +31,6 @@ import {
   BentoGrid,
   BentoText,
   BentoTitle,
-  CaseLink,
   CompanyLogo,
   CompanyMeta,
   ContentContainer,
@@ -38,22 +39,28 @@ import {
   EducationBar,
   ExperienceCard,
   ExperienceHeader,
-  Eyebrow,
   FilterPill,
   FilterRow,
   HeroBackdrop,
+  HeroHeading,
+  HeroIconButton,
   HeroInner,
+  HeroOutlineButton,
+  HeroPrimaryButton,
   HeroRole,
+  HeroSpecialty,
+  HeroStrip,
+  HeroStripCompany,
+  HeroStripTech,
+  HeroStripTechItem,
   HeroSubtitle,
   HeroTitle,
-  IconCircle,
   IconMedallion,
   PageShell,
   PillActions,
   PrimaryPill,
   ProjectCardArticle,
   ProjectCardBody,
-  ProjectCardFooter,
   ProjectDesc,
   ProjectEyebrow,
   ProjectMetaRow,
@@ -67,8 +74,6 @@ import {
   SectionTitle,
   StackTag,
   TagRow,
-  TechItem,
-  TechStrip,
   TimelineDate,
   TimelineDot,
   TimelineHeader,
@@ -79,19 +84,17 @@ import {
   TimelineTrack,
 } from "./styles";
 
-const TECH_LOGOS = [
+type HeroTech =
+  | { name: string; src: string }
+  | { name: string; Icon: typeof RiStackLine };
+
+const HERO_STACK: HeroTech[] = [
   { name: "React", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
   { name: "TypeScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
-  { name: "JavaScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
-  { name: "Vite", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" },
   { name: "Node.js", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
-  { name: "Kotlin", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg" },
-  { name: "Android", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg" },
-  { name: "C++", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" },
-  { name: "Figma", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" },
   { name: "PostgreSQL", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
-  { name: "Docker", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
-  { name: "Linux", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" },
+  { name: "Design Systems", Icon: RiStackLine },
+  { name: "IA", Icon: RiSparklingLine },
 ];
 
 const SKILL_ICONS: Record<string, typeof RiLayoutMasonryLine> = {
@@ -104,6 +107,9 @@ const SKILL_ICONS: Record<string, typeof RiLayoutMasonryLine> = {
 export function HomePage() {
   const [filter, setFilter] = useState<"Todos" | ProjectCategory>("Todos");
   const [copied, setCopied] = useState(false);
+  const location = useLocation();
+  // Abre o projeto como gaveta por cima desta página, sem sair dela.
+  const projectLinkState = { backgroundLocation: location };
 
   useEffect(() => {
     document.title = `${PROFILE.name} — Engenheiro de Software Frontend`;
@@ -135,76 +141,94 @@ export function HomePage() {
               alt={PROFILE.name}
               onError={(event) => {
                 const img = event.currentTarget;
-                if (!img.src.endsWith("/profiler.png")) {
-                  img.src = "/profiler.png";
+                if (img.src !== PROFILE.avatarFallback) {
+                  img.src = PROFILE.avatarFallback;
                 }
               }}
             />
           </AvatarHalo>
 
-          <HeroTitle>{PROFILE.name}</HeroTitle>
-          <HeroRole>Engenheiro de Software Frontend</HeroRole>
+          <HeroHeading>
+            <HeroTitle>Olá, sou {PROFILE.name}.</HeroTitle>
+            <HeroRole>Engenheiro de Software</HeroRole>
+            <HeroSpecialty>Frontend &amp; Full-Stack</HeroSpecialty>
+          </HeroHeading>
 
-          <HeroSubtitle style={{ maxWidth: 600 }}>
-            Quase 5 anos de experiência no iFood, começando em Product Design
-            até Engenharia Frontend (i10). Trabalho com React, TypeScript e
-            Design Systems, além de projetos pessoais em Android (Kotlin/C++),
-            desktop Linux e ferramentas para IA.
+          <HeroSubtitle>
+            Com quase 5 anos de trajetória no iFood, tenho experiência na
+            construção e evolução de aplicações de grande escala, com foco em
+            arquitetura de software, qualidade e experiência do usuário.
+            Desenvolvo produtos de ponta a ponta, explorando Design Systems,
+            desenvolvimento Full-Stack e inteligência artificial aplicada à
+            engenharia de software.
           </HeroSubtitle>
 
           <PillActions>
-            <PrimaryPill
+            <HeroPrimaryButton
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               download={PROFILE.resumeFileName}
             >
-              <RiDownloadLine size={17} />
-              Baixar Currículo (PDF)
-            </PrimaryPill>
+              <RiDownloadLine size={18} />
+              Baixar currículo
+            </HeroPrimaryButton>
 
-            <SecondaryPill type="button" onClick={handleCopyEmail}>
-              {copied ? <RiCheckLine size={17} /> : <RiMailLine size={17} />}
-              {copied ? "E-mail copiado!" : "Copiar E-mail"}
-            </SecondaryPill>
+            <HeroOutlineButton href="#projetos">
+              Explorar projetos
+              <RiArrowRightUpLine size={18} />
+            </HeroOutlineButton>
 
-            <IconCircle
-              href={PROFILE.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <RiLinkedinFill size={20} />
-            </IconCircle>
-
-            <IconCircle
+            <HeroIconButton
               href={PROFILE.social.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
               title="GitHub"
             >
-              <RiGithubFill size={20} />
-            </IconCircle>
+              <RiGithubFill size={22} />
+            </HeroIconButton>
+
+            <HeroIconButton
+              href={PROFILE.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <RiLinkedinFill size={22} />
+            </HeroIconButton>
           </PillActions>
+
+          <HeroStrip>
+            <HeroStripCompany>
+              <img src={IFOOD_META.icon} alt="" aria-hidden="true" />
+              <div>
+                <strong>{IFOOD_META.company}</strong>
+                <p>
+                  Quase 5 anos de trajetória profissional ·{" "}
+                  <span style={{ whiteSpace: "nowrap" }}>2021–2026</span>
+                </p>
+              </div>
+            </HeroStripCompany>
+
+            <HeroStripTech>
+              {HERO_STACK.map((tech) => (
+                <HeroStripTechItem key={tech.name} $accent={"Icon" in tech}>
+                  {"Icon" in tech ? (
+                    <tech.Icon size={20} aria-hidden="true" />
+                  ) : (
+                    <img src={tech.src} alt="" aria-hidden="true" loading="lazy" />
+                  )}
+                  {tech.name}
+                </HeroStripTechItem>
+              ))}
+            </HeroStripTech>
+          </HeroStrip>
         </HeroInner>
       </HeroBackdrop>
 
       <ContentContainer>
-        {/* TECNOLOGIAS */}
-        <SectionBlock aria-label="Tecnologias principais">
-          <Eyebrow>Tecnologias</Eyebrow>
-          <TechStrip>
-            {TECH_LOGOS.map((tech) => (
-              <TechItem key={tech.name} title={tech.name}>
-                <img src={tech.src} alt="" aria-hidden="true" loading="lazy" />
-                <span>{tech.name}</span>
-              </TechItem>
-            ))}
-          </TechStrip>
-        </SectionBlock>
-
         {/* EXPERIÊNCIA NO IFOOD */}
         <SectionBlock id="experiencia">
           <SectionHeader>
@@ -256,7 +280,7 @@ export function HomePage() {
             </TimelineTrack>
           </ExperienceCard>
 
-          <EducationBar style={{ maxWidth: 880 }}>
+          <EducationBar>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <RiGraduationCapLine size={20} style={{ color: "var(--ink-muted)" }} />
               <div>
@@ -301,6 +325,7 @@ export function HomePage() {
               <ProjectCardArticle key={project.slug} $accent={project.accent}>
                 <Link
                   to={`/projetos/${project.slug}`}
+                  state={projectLinkState}
                   aria-label={`Abrir apresentação do projeto ${project.title}`}
                 >
                   <ProjectCardPreview project={project} />
@@ -311,27 +336,6 @@ export function HomePage() {
                     <ProjectEyebrow>
                       {project.category} · {project.year}
                     </ProjectEyebrow>
-                  </ProjectMetaRow>
-
-                  <Link to={`/projetos/${project.slug}`}>
-                    <ProjectTitle>{project.title}</ProjectTitle>
-                  </Link>
-
-                  <ProjectDesc>{project.shortPitch}</ProjectDesc>
-
-                  <TagRow>
-                    {project.stack.slice(0, 4).map((tech) => (
-                      <StackTag key={tech}>{tech}</StackTag>
-                    ))}
-                  </TagRow>
-
-                  <ProjectCardFooter>
-                    <Link to={`/projetos/${project.slug}`}>
-                      <CaseLink>
-                        Ver case
-                        <RiArrowRightUpLine size={16} />
-                      </CaseLink>
-                    </Link>
 
                     <a
                       href={project.repoUrl}
@@ -343,7 +347,20 @@ export function HomePage() {
                     >
                       <RiGithubFill size={19} />
                     </a>
-                  </ProjectCardFooter>
+                  </ProjectMetaRow>
+
+                  <Link to={`/projetos/${project.slug}`} state={projectLinkState}>
+                    <ProjectTitle>{project.title}</ProjectTitle>
+                  </Link>
+
+                  <ProjectDesc>{project.shortPitch}</ProjectDesc>
+
+                  <TagRow>
+                    {project.stack.slice(0, 4).map((tech) => (
+                      <StackTag key={tech}>{tech}</StackTag>
+                    ))}
+                  </TagRow>
+
                 </ProjectCardBody>
               </ProjectCardArticle>
             ))}

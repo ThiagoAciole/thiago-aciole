@@ -36,7 +36,7 @@ export function Header() {
               <img
                 src={theme === "dark" ? LogoDark : LogoLight}
                 alt="Thiago Aciole"
-                width={112}
+                width={84}
               />
             </Link>
           </LogoLink>

@@ -7,35 +7,34 @@ export const PageShell = styled.div`
 
 export const HeroBackdrop = styled.section`
   position: relative;
-  padding: 4rem 1.25rem 3.5rem;
-  background: var(--hero-glow);
+  padding: 2.75rem 1.25rem 3.5rem;
+  background: var(--hero-accent-glow);
 
   @media (min-width: 768px) {
-    padding: 5.25rem 1.75rem 4.25rem;
+    padding: 3.25rem 1.75rem 4rem;
   }
 `;
 
 export const HeroInner = styled.div`
-  max-width: 820px;
+  container: hero / inline-size;
+  max-width: 1024px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1.5rem;
+  gap: 1.75rem;
 `;
 
 export const AvatarHalo = styled.div`
   position: relative;
-  padding: 4px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--hairline-strong);
-  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.65);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 80px -16px var(--accent-glow);
 
   img {
-    width: 196px;
-    height: 196px;
+    width: 200px;
+    height: 200px;
     border-radius: 999px;
     object-fit: cover;
     object-position: center 20%;
@@ -48,21 +47,36 @@ export const AvatarHalo = styled.div`
   }
 `;
 
+export const HeroHeading = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+`;
+
 export const HeroTitle = styled.h1`
   margin: 0;
-  font-size: clamp(2rem, 4.4vw, 2.9rem);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.03em;
-  color: var(--ink);
-  max-width: 740px;
+  color: var(--ink-muted);
 `;
 
 export const HeroRole = styled.p`
-  margin: -0.9rem 0 0;
+  margin: 0;
+  font-size: clamp(1.4rem, 3.1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+`;
+
+export const HeroSpecialty = styled.p`
+  margin: 0;
   font-size: clamp(1.05rem, 2.2vw, 1.25rem);
   font-weight: 600;
-  color: var(--ink-muted);
+  color: var(--accent);
 `;
 
 export const GradientText = styled.span`
@@ -71,10 +85,10 @@ export const GradientText = styled.span`
 
 export const HeroSubtitle = styled.p`
   margin: 0;
-  font-size: clamp(0.95rem, 1.8vw, 1.08rem);
-  line-height: 1.65;
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+  line-height: 1.7;
   color: var(--ink-muted);
-  max-width: 640px;
+  max-width: 900px;
 `;
 
 export const PillActions = styled.div`
@@ -147,23 +161,195 @@ export const SecondaryLinkPill = styled.a`
   }
 `;
 
-export const IconCircle = styled.a`
+export const HeroPrimaryButton = styled.a`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink-muted);
-  border: 1px solid var(--hairline);
-  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+  gap: 0.6rem;
+  height: 56px;
+  padding: 0 1.75rem;
+  border-radius: 12px;
+  background: var(--accent-strong);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 12px 30px -14px var(--accent-glow);
+  transition: transform 0.18s ease, background-color 0.18s ease;
 
   &:hover {
-    color: var(--ink);
-    border-color: var(--hairline-strong);
+    background: #6d28d9;
+    transform: translateY(-1px);
+  }
+`;
+
+export const HeroOutlineButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 56px;
+  padding: 0 1.6rem;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--hairline-strong);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+
+  &:hover {
     background: var(--surface-hover);
     transform: translateY(-1px);
+  }
+`;
+
+export const HeroIconButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--hairline-strong);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+
+  &:hover {
+    background: var(--surface-hover);
+    transform: translateY(-1px);
+  }
+`;
+
+export const HeroStrip = styled.div`
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 var(--inner-sheen);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.25rem;
+
+  @container hero (max-width: 960px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+`;
+
+const HERO_STRIP_CARD = `
+  width: 100%;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 var(--inner-sheen);
+`;
+
+export const HeroStripCompany = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-right: 1.1rem;
+  border-right: 1px solid var(--hairline-strong);
+  text-align: left;
+
+  img {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--ink-subtle);
+    white-space: nowrap;
+  }
+
+  @container hero (max-width: 960px) {
+    ${HERO_STRIP_CARD}
+    padding: 1rem 1.1rem;
+    border-right: 1px solid var(--hairline);
+    text-align: left;
+
+    p {
+      white-space: normal;
+    }
+  }
+`;
+
+export const HeroStripTech = styled.ul`
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.95rem;
+
+  @container hero (max-width: 960px) {
+    ${HERO_STRIP_CARD}
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    justify-items: start;
+    gap: 0.9rem 2.25rem;
+    padding: 1rem 1.1rem;
+
+    li {
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    @container hero (max-width: 560px) {
+      justify-content: space-between;
+      gap: 0.9rem 0.6rem;
+
+      li {
+        font-size: 0.82rem;
+      }
+    }
+  }
+`;
+
+export const HeroStripTechItem = styled.li<{ $accent?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+
+  img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: ${({ $accent }) => ($accent ? "var(--accent)" : "inherit")};
   }
 `;
 
@@ -252,40 +438,6 @@ export const SectionLead = styled.p`
   line-height: 1.6;
 `;
 
-export const TechStrip = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  max-width: 820px;
-`;
-
-export const TechItem = styled.div`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.9rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-  transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-
-  img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-  }
-
-  &:hover {
-    color: var(--ink);
-    border-color: var(--hairline-strong);
-    transform: translateY(-2px);
-  }
-`;
-
 export const FilterRow = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -323,6 +475,10 @@ export const ProjectsGrid = styled.div`
   @media (min-width: 760px) {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
 `;
 
 export const ProjectCardArticle = styled.article<{ $accent: string }>`
@@ -346,7 +502,7 @@ export const ProjectCardArticle = styled.article<{ $accent: string }>`
 `;
 
 export const ProjectCardBody = styled.div`
-  padding: 1.35rem 1.5rem 1.5rem;
+  padding: 1rem 1.15rem 1.1rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -371,7 +527,7 @@ export const ProjectEyebrow = styled.span`
 
 export const ProjectTitle = styled.h3`
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -401,32 +557,8 @@ export const StackTag = styled.span`
   border: 1px solid var(--hairline);
 `;
 
-export const ProjectCardFooter = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--hairline);
-`;
-
-export const CaseLink = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--ink);
-  transition: gap 0.18s ease;
-
-  &:hover {
-    gap: 0.55rem;
-  }
-`;
-
 export const ExperienceCard = styled.div`
   width: 100%;
-  max-width: 880px;
   padding: 1.5rem;
   border-radius: 20px;
   background: var(--surface);
@@ -626,7 +758,6 @@ export const BentoText = styled.p`
 
 export const EducationBar = styled.div`
   width: 100%;
-  max-width: 860px;
   padding: 1.15rem 1.4rem;
   border-radius: 16px;
   background: var(--surface);

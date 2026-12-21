@@ -34,6 +34,15 @@
   );
   --cta-glow: none;
 
+  --accent: #a78bfa;
+  --accent-strong: #7c3aed;
+  --accent-glow: rgba(124, 58, 237, 0.55);
+  --hero-accent-glow: radial-gradient(
+    50% 40% at 50% 12%,
+    rgba(124, 58, 237, 0.3) 0%,
+    transparent 100%
+  );
+
   --pill-primary-bg: #ffffff;
   --pill-primary-text: #111114;
   --pill-primary-hover: #e4e4e7;
@@ -74,6 +83,15 @@
     transparent 100%
   );
   --cta-glow: none;
+
+  --accent: #7c3aed;
+  --accent-strong: #7c3aed;
+  --accent-glow: rgba(124, 58, 237, 0.35);
+  --hero-accent-glow: radial-gradient(
+    50% 40% at 50% 12%,
+    rgba(124, 58, 237, 0.13) 0%,
+    transparent 100%
+  );
 
   --pill-primary-bg: #09090b;
   --pill-primary-text: #ffffff;

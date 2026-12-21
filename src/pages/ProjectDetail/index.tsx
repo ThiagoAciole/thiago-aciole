@@ -8,10 +8,10 @@ import {
   RiLinkedinFill,
   RiMailLine,
 } from "@remixicon/react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, type Location } from "react-router-dom";
 import { InlineFormattedText } from "../../components/InlineFormattedText";
 import { PROFILE } from "../../data/profile";
-import { getProjectBySlug, PROJECTS } from "../../data/projects";
+import { getProjectBySlug, PROJECTS, type ProjectCase } from "../../data/projects";
 import { AcioleUIShowcase } from "./showcases/AcioleUIShowcase";
 import { ApolOSShowcase } from "./showcases/ApolOSShowcase";
 import { EnxuTokenShowcase } from "./showcases/EnxuTokenShowcase";
@@ -70,28 +70,44 @@ export function ProjectDetailPage() {
     );
   }
 
+  return <ProjectDetailContent project={project} />;
+}
+
+interface ProjectDetailContentProps {
+  project: ProjectCase;
+  /** Quando renderizado dentro da gaveta, guarda a página de origem para que a navegação continue na gaveta. */
+  backgroundLocation?: Location;
+}
+
+export function ProjectDetailContent({
+  project,
+  backgroundLocation,
+}: ProjectDetailContentProps) {
   const currentIndex = PROJECTS.findIndex((item) => item.slug === project.slug);
   const prevProject = PROJECTS[(currentIndex - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+  const linkState = backgroundLocation ? { backgroundLocation } : undefined;
 
   return (
     <DetailShell>
       <DetailHero $accent={project.accent}>
         <HeroContent>
           <BreadcrumbRow>
-            <Link
-              to="/#projetos"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.4rem",
-                fontSize: "0.86rem",
-                color: "var(--ink-muted)",
-              }}
-            >
-              <RiArrowLeftLine size={16} />
-              Todos os projetos
-            </Link>
+            {!backgroundLocation && (
+              <Link
+                to="/#projetos"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                  fontSize: "0.86rem",
+                  color: "var(--ink-muted)",
+                }}
+              >
+                <RiArrowLeftLine size={16} />
+                Todos os projetos
+              </Link>
+            )}
 
             <Eyebrow>
               {project.category} · {project.year}
@@ -226,7 +242,7 @@ export function ProjectDetailPage() {
 
         {/* Prev / Next */}
         <NavGrid>
-          <Link to={`/projetos/${prevProject.slug}`}>
+          <Link to={`/projetos/${prevProject.slug}`} state={linkState}>
             <NavCard $align="start">
               <span>
                 <RiArrowLeftLine size={14} />
@@ -236,7 +252,7 @@ export function ProjectDetailPage() {
             </NavCard>
           </Link>
 
-          <Link to={`/projetos/${nextProject.slug}`}>
+          <Link to={`/projetos/${nextProject.slug}`} state={linkState}>
             <NavCard $align="end">
               <span>
                 Próximo projeto

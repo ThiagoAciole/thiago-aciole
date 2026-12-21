@@ -5,7 +5,7 @@ import { useTheme } from "../context/ThemeContext";
 const Stage = styled.div<{ $bg?: string }>`
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 8.5;
   overflow: hidden;
   display: flex;
   align-items: center;

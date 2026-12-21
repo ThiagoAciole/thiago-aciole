@@ -68,7 +68,7 @@ export const PROJECTS: ProjectCase[] = [
     title: "Vexto",
     tagline: "Sistema de gestão comercial com dashboard web, API REST e sync.",
     shortPitch:
-      "Fluxo completo de pedidos, produtos, estoque, clientes e relatórios — refletindo na prática minha experiência com backoffice e varejo no iFood.",
+      "Gestão comercial com pedidos, estoque, clientes e relatórios.",
     category: "Full-Stack",
     accent: "#3b82f6",
     accentSoft: "rgba(59, 130, 246, 0.14)",
@@ -174,7 +174,7 @@ export const PROJECTS: ProjectCase[] = [
     title: "AcioleUI",
     tagline: "Design System e biblioteca React com 55+ componentes e charts SVG.",
     shortPitch:
-      "Biblioteca publicável via npm com tema claro/escuro, Shell responsivo, ícones próprios e gráficos em SVG sem dependências externas.",
+      "Biblioteca React com tema claro/escuro, componentes e gráficos SVG.",
     category: "Frontend & UI",
     accent: "#8b5cf6",
     accentSoft: "rgba(139, 92, 246, 0.14)",
@@ -241,7 +241,7 @@ export const PROJECTS: ProjectCase[] = [
     title: "GameLabs",
     tagline: "Launcher e front-end Android estilo console em Kotlin + C++.",
     shortPitch:
-      "Transforma smartphones Android em consoles portáteis com motor PlayStation 1 integrado via libretro, navegação por gamepad e serviço de overlay.",
+      "Consoles portáteis no Android com emulação de PlayStation 1 e controle por gamepad.",
     category: "Mobile / Kotlin",
     accent: "#ef4444",
     accentSoft: "rgba(239, 68, 68, 0.14)",
@@ -322,7 +322,7 @@ export const PROJECTS: ProjectCase[] = [
     title: "EnxuToken",
     tagline: "CLI e hook em Node.js que reduz consumo de contexto em agentes de IA.",
     shortPitch:
-      "Núcleo agnóstico de sistema e agente que resume saídas longas de shell, JSON e blocos MCP com 93 testes automatizados e estratégia fail-open.",
+      "Resume saídas longas de shell, JSON e MCP, com 93 testes.",
     category: "IA & Sistemas",
     accent: "#10b981",
     accentSoft: "rgba(16, 185, 129, 0.14)",
@@ -386,7 +386,7 @@ export const PROJECTS: ProjectCase[] = [
     title: "Screenshot Draw",
     tagline: "Extensão GNOME Shell + editor nativo GTK4/WebKitGTK para anotações.",
     shortPitch:
-      "Monitora capturas no Linux, envia notificação com miniatura e abre um editor leve para anotar, ocultar dados sensíveis nos pixels e copiar rápido.",
+      "Captura no Linux com miniatura, anotações e ocultação de dados sensíveis.",
     category: "Frontend & UI",
     accent: "#f59e0b",
     accentSoft: "rgba(245, 158, 11, 0.14)",
@@ -480,7 +480,7 @@ export const PROJECTS: ProjectCase[] = [
     title: "ApolOS",
     tagline: "Sistema operacional Linux embarcado para consoles portáteis RK3326.",
     shortPitch:
-      "Bring-up de hardware no R36H Pro Max com patches de kernel Linux 7.1.2, Device Tree Overlay, suporte Dual-SD, Wi-Fi interno e multilib armhf.",
+      "Bring-up de hardware com patches de kernel, Device Tree e Wi-Fi interno.",
     category: "IA & Sistemas",
     accent: "#ec4899",
     accentSoft: "rgba(236, 72, 153, 0.14)",
