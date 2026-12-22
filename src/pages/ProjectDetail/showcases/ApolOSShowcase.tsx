@@ -79,13 +79,9 @@ export function ApolOSShowcase() {
     <div>
       <BrandBanner $dark={isDark}>
         <img
-          src={
-            isDark
-              ? "/projects/apolos/apolos-logo.svg"
-              : "/projects/apolos/apolos-logo-light.svg"
-          }
-          alt="ApolOS"
-          style={{ maxWidth: 420, width: "100%", height: "auto" }}
+          src="/projects/apolos/apolos-device.gif"
+          alt="ApolOS rodando no console"
+          style={{ maxWidth: 560, width: "100%", height: "auto" }}
         />
         <span
           style={{
@@ -95,7 +91,7 @@ export function ApolOSShowcase() {
             textAlign: "center",
           }}
         >
-          ZyperOS v1.1.2-rc.3 base · R36H Pro Max (HL-R45H-V22 / RK3326)
+          R36H Pro Max (HL-R45H-V22 / RK3326)
         </span>
       </BrandBanner>
 

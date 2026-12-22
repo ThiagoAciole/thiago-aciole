@@ -116,30 +116,10 @@ const ConsoleBezel = styled.button`
   justify-content: center;
   width: 100%;
   max-width: 780px;
-  padding: 12px 34px;
-  border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(145deg, #27272e, #141418);
-  box-shadow: var(--stage-shadow);
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: zoom-in;
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 10px;
-    height: 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-  }
-  &::before {
-    left: 12px;
-  }
-  &::after {
-    right: 12px;
-  }
 
   img {
     width: 100%;

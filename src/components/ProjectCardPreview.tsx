@@ -76,40 +76,19 @@ const ConsoleStage = styled.div`
   justify-content: center;
   padding: 1.25rem;
   background:
-    radial-gradient(circle at 50% 45%, rgba(239, 68, 68, 0.2), transparent 65%),
+    radial-gradient(circle at 50% 45%, rgba(74, 99, 175, 0.3), transparent 65%),
     #121014;
   border-bottom: 1px solid var(--hairline);
 `;
 
 const ConsoleBezel = styled.div`
   position: relative;
-  width: 92%;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  padding: 7px 18px;
-  background: linear-gradient(145deg, #27272e, #15151a);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: var(--stage-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-  }
-  &::before {
-    left: 6px;
-  }
-  &::after {
-    right: 6px;
-  }
 `;
 
 const ConsoleScreen = styled.img`
@@ -377,12 +356,8 @@ export function ProjectCardPreview({ project }: { project: ProjectCase }) {
   return (
     <ApolStage $dark={isDark} className="preview-stage">
       <img
-        src={
-          isDark
-            ? "/projects/apolos/apolos-logo.svg"
-            : "/projects/apolos/apolos-logo-light.svg"
-        }
-        alt="ApolOS"
+        src="/projects/apolos/apolos-device.gif"
+        alt="ApolOS rodando no console"
         className="preview-inner"
         style={{
           maxWidth: "72%",

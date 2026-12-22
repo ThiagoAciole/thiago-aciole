@@ -137,8 +137,8 @@ export const PROJECTS: ProjectCase[] = [
     shortPitch:
       "Consoles portáteis no Android com emulação de PlayStation 1 e controle por gamepad.",
     category: "Mobile / Kotlin",
-    accent: "#ef4444",
-    accentSoft: "rgba(239, 68, 68, 0.14)",
+    accent: "#4a63af",
+    accentSoft: "rgba(74, 99, 175, 0.14)",
     year: "2026",
     role: "Engenharia Android, JNI/C++ & UX Mobile",
     connectionToExperience:

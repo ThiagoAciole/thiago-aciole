@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import {
   RiArrowLeftLine,
   RiArrowRightLine,
-  RiDownloadLine,
   RiExternalLinkLine,
   RiGithubFill,
   RiLinkedinFill,
@@ -145,15 +144,6 @@ export function ProjectDetailContent({
               </SecondaryPill>
             )}
 
-            <SecondaryPill
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download={PROFILE.resumeFileName}
-            >
-              <RiDownloadLine size={16} />
-              Baixar Currículo
-            </SecondaryPill>
           </ActionRow>
 
           <MetricsStrip>
@@ -267,15 +257,6 @@ export function ProjectDetailContent({
         <CtaStrip>
           <h2>Quer saber mais sobre o projeto ou meu trabalho?</h2>
           <ActionRow style={{ justifyContent: "center" }}>
-            <PrimaryPill
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download={PROFILE.resumeFileName}
-            >
-              <RiDownloadLine size={16} />
-              Baixar Currículo (PDF)
-            </PrimaryPill>
             <SecondaryPill
               href={PROFILE.social.linkedin}
               target="_blank"
