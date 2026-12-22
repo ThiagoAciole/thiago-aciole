@@ -20,6 +20,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ProjectCardPreview } from "../../components/ProjectCardPreview";
 import { EDUCATION, EXPERIENCES, IFOOD_META } from "../../data/experience";
 import { PROFILE } from "../../data/profile";
+import { downloadResume } from "../../utils/downloadResume";
 import {
   PROJECT_FILTERS,
   PROJECTS,
@@ -171,7 +172,7 @@ export function HomePage() {
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              download={PROFILE.resumeFileName}
+              onClick={downloadResume}
             >
               <RiDownloadLine size={18} />
               Baixar currículo
@@ -413,7 +414,7 @@ export function HomePage() {
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              download={PROFILE.resumeFileName}
+              onClick={downloadResume}
             >
               <RiDownloadLine size={17} />
               Baixar Currículo (PDF)

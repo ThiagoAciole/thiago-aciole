@@ -8,6 +8,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
 import { LogoDark, LogoLight } from "../../assets";
 import { PROFILE } from "../../data/profile";
+import { downloadResume } from "../../utils/downloadResume";
 import {
   BackPill,
   CenterNav,
@@ -66,7 +67,7 @@ export function Header() {
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            download={PROFILE.resumeFileName}
+            onClick={downloadResume}
             aria-label="Baixar currículo em PDF"
           >
             <RiDownloadLine size={15} />

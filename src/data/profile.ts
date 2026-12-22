@@ -15,8 +15,8 @@ export const PROFILE = {
   location: "Campina Grande, PB — Brasil",
   email: "thiagoaciole7@gmail.com",
   phone: "(83) 99177-1192",
-  resumeUrl: "/Thiago_Aciole_Curriculo.pdf",
-  resumeFileName: "Thiago_Aciole_Curriculo.pdf",
+  resumeUrl: "https://assets.aciole.tech/curriculo/Curriculo_ThiagoAciole.pdf",
+  resumeFileName: "Curriculo_ThiagoAciole.pdf",
   avatar: "https://assets.aciole.tech/perfil/avatar.png",
   avatarFallback: "https://avatars.githubusercontent.com/u/64097786?v=4",
   social: {

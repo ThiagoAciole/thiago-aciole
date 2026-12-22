@@ -1,4 +1,5 @@
 import { PROFILE } from "../../data/profile";
+import { downloadResume } from "../../utils/downloadResume";
 import {
   FooterCopy,
   FooterInner,
@@ -34,7 +35,7 @@ export const Footer = () => {
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            download={PROFILE.resumeFileName}
+            onClick={downloadResume}
           >
             Currículo PDF
           </FooterLink>
